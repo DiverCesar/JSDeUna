@@ -4,1257 +4,531 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Deuna | Pagos y Transferencias Inmediatas</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script
-      src="https://unpkg.com/vue@3.5.22/dist/vue.global.js"
-      integrity="sha384-o0XhjjchKAjA3RDDJZatNHsCZEyZGduAW1aoWEOks1/88a83+CPVAdJfYVcM6G/A"
-      crossorigin="anonymous"
-    ></script>
-    <style>
-      [v-cloak] { display: none !important; }
-      ::-webkit-scrollbar { width: 8px; height: 8px; }
-      ::-webkit-scrollbar-track { background: #f8fafc; }
-      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-      body { scrollbar-width: thin; scrollbar-color: #cbd5e1 #f8fafc; }
-      .toast-enter-active, .toast-leave-active { transition: all 0.3s ease; }
-      .toast-enter-from { opacity: 0; transform: translateY(-20px); }
-      .toast-leave-to { opacity: 0; transform: translateY(-20px); }
-    </style>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              purple: {
-                50: '#faf5ff',
-                100: '#f3e8ff',
-                500: '#a855f7',
-                600: '#9333ea',
-                700: '#7e22ce',
-                800: '#6b21a8',
-                900: '#581c87',
-              }
-            }
-          }
-        }
-      }
-    </script>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/app.js"></script>
   </head>
-  <body class="bg-gray-50 text-slate-800 font-sans min-h-screen flex flex-col">
-    <div id="app" v-cloak class="flex-grow flex flex-col">
-      <header class="bg-white shadow-sm border-b border-gray-100 py-4 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-lg shadow-purple-600/30">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-              </svg>
-            </div>
+  <body class="bg-gray-50 text-slate-800 min-h-screen flex flex-col">
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <div>
             <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">Deuna</h1>
+            <p class="text-xs text-slate-500">Pagos y transferencias inmediatas</p>
           </div>
-          <div class="flex items-center gap-4">
-            <button @click="seedData" class="text-sm px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-slate-600 rounded-lg transition-colors font-medium border border-gray-200">
-              Poblar Datos (Seed)
+        </div>
+        <button
+          id="btn-seed"
+          type="button"
+          data-testid="btn-seed"
+          class="inline-flex items-center gap-2 text-sm px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl transition-colors font-semibold border border-gray-200"
+        >
+          Poblar Datos (Seed)
+        </button>
+      </div>
+
+      <nav class="border-t border-gray-100 bg-white" aria-label="Navegación principal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-testid="tab-operar" class="nav-tab nav-tab-active">
+            Operar
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-testid="tab-clientes" class="nav-tab">
+            Clientes
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-testid="tab-cuentas" class="nav-tab">
+            Cuentas
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-testid="tab-tarjetas" class="nav-tab">
+            Tarjetas
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-testid="tab-transacciones" class="nav-tab">
+            Transacciones
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
+      <!-- Tab 1: Operar -->
+      <section data-testid="panel-operar" class="space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-800">Saldos rápidos</h2>
+            <span class="text-xs text-slate-500">Comisión interbancaria: $0.40 · Mismo banco: $0.00</span>
+          </div>
+          <div id="saldos-resumen" data-testid="saldos-resumen" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+            <div class="mb-5">
+              <h3 class="text-xl font-bold text-slate-800">Transferir Dinero</h3>
+              <p class="text-xs text-slate-500 mt-1">Envía fondos por número de cuenta o alias.</p>
+            </div>
+            <form id="form-transferencia" data-testid="form-transferencia" class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="transfer-origen" class="block text-sm font-semibold text-slate-700">Cuenta Origen</label>
+                  <span id="transfer-origen-saldo" data-testid="transfer-origen-saldo" class="text-xs font-bold text-purple-700"></span>
+                </div>
+                <select
+                  id="transfer-origen"
+                  data-testid="transfer-origen"
+                  required
+                  class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
+                ></select>
+              </div>
+              <div>
+                <label for="transfer-destino" class="block text-sm font-semibold text-slate-700 mb-1">Cuenta Destino (Número o Alias)</label>
+                <input
+                  id="transfer-destino"
+                  data-testid="transfer-destino"
+                  type="text"
+                  placeholder="Ej: 0987654321 o mariate"
+                  required
+                  class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
+                />
+              </div>
+              <div>
+                <label for="transfer-monto" class="block text-sm font-semibold text-slate-700 mb-1">Monto a Transferir ($)</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span class="text-slate-400 font-bold">$</span>
+                  </div>
+                  <input
+                    id="transfer-monto"
+                    data-testid="transfer-monto"
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0.00"
+                    required
+                    class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl pl-8 pr-4 py-3 font-semibold text-base focus:outline-none focus:ring-2"
+                  />
+                </div>
+              </div>
+              <button
+                id="btn-submit-transferencia"
+                data-testid="btn-submit-transferencia"
+                type="submit"
+                class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2"
+              >
+                <span>Confirmar Transferencia</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+            <div class="mb-5">
+              <h3 class="text-xl font-bold text-slate-800">Recargar Saldo</h3>
+              <p class="text-xs text-slate-500 mt-1">Acredita fondos usando una tarjeta vigente del titular.</p>
+            </div>
+            <form id="form-recarga" data-testid="form-recarga" class="space-y-4">
+              <div>
+                <label for="recarga-cuenta" class="block text-sm font-semibold text-slate-700 mb-1">Cuenta a Recargar</label>
+                <select
+                  id="recarga-cuenta"
+                  data-testid="recarga-cuenta"
+                  required
+                  class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
+                ></select>
+              </div>
+              <div>
+                <label for="recarga-tarjeta" class="block text-sm font-semibold text-slate-700 mb-1">Tarjeta de Pago</label>
+                <select
+                  id="recarga-tarjeta"
+                  data-testid="recarga-tarjeta"
+                  required
+                  class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
+                ></select>
+              </div>
+              <div>
+                <label for="recarga-monto" class="block text-sm font-semibold text-slate-700 mb-1">Monto a Recargar ($)</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span class="text-slate-400 font-bold">$</span>
+                  </div>
+                  <input
+                    id="recarga-monto"
+                    data-testid="recarga-monto"
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="0.00"
+                    required
+                    class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl pl-8 pr-4 py-3 font-semibold text-base focus:outline-none focus:ring-2"
+                  />
+                </div>
+              </div>
+              <button
+                id="btn-submit-recarga"
+                data-testid="btn-submit-recarga"
+                type="submit"
+                class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-2"
+              >
+                <span>Confirmar Recarga</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-3">Actividad Reciente</h3>
+          <div id="actividad-reciente" data-testid="actividad-reciente" class="divide-y"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Clientes -->
+      <section data-testid="panel-clientes" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h2 class="text-xl font-bold text-slate-800">Clientes</h2>
+            <span id="clientes-total" data-testid="clientes-total" class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">0 Registrados</span>
+          </div>
+          <button
+            id="btn-nuevo-cliente"
+            type="button"
+            data-testid="btn-nuevo-cliente"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold shadow-md transition-colors"
+          >
+            Nuevo Cliente
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" data-testid="tabla-clientes">
+              <thead class="bg-gray-50 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-3">ID</th>
+                  <th class="px-4 py-3">Nombre</th>
+                  <th class="px-4 py-3">Correo Electrónico</th>
+                  <th class="px-4 py-3">Teléfono</th>
+                  <th class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-clientes" class="divide-y text-slate-700"></tbody>
+            </table>
+          </div>
+          <div id="clientes-pagination" data-testid="clientes-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Cuentas -->
+      <section data-testid="panel-cuentas" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h2 class="text-xl font-bold text-slate-800">Cuentas</h2>
+            <span id="cuentas-total" data-testid="cuentas-total" class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">0 Registradas</span>
+          </div>
+          <button
+            id="btn-nueva-cuenta"
+            type="button"
+            data-testid="btn-nueva-cuenta"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold shadow-md transition-colors"
+          >
+            Nueva Cuenta
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" data-testid="tabla-cuentas">
+              <thead class="bg-gray-50 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-3">ID</th>
+                  <th class="px-4 py-3">Propietario</th>
+                  <th class="px-4 py-3">N° Cuenta</th>
+                  <th class="px-4 py-3">Alias</th>
+                  <th class="px-4 py-3">Saldo</th>
+                  <th class="px-4 py-3">Estado</th>
+                  <th class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-cuentas" class="divide-y text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Tarjetas -->
+      <section data-testid="panel-tarjetas" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h2 class="text-xl font-bold text-slate-800">Tarjetas</h2>
+            <span id="tarjetas-total" data-testid="tarjetas-total" class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">0 Registradas</span>
+          </div>
+          <button
+            id="btn-nueva-tarjeta"
+            type="button"
+            data-testid="btn-nueva-tarjeta"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold shadow-md transition-colors"
+          >
+            Nueva Tarjeta
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" data-testid="tabla-tarjetas">
+              <thead class="bg-gray-50 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-3">ID</th>
+                  <th class="px-4 py-3">Titular</th>
+                  <th class="px-4 py-3">Banco</th>
+                  <th class="px-4 py-3">Número</th>
+                  <th class="px-4 py-3">Expiración</th>
+                  <th class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tarjetas" class="divide-y text-slate-700"></tbody>
+            </table>
+          </div>
+          <div id="tarjetas-pagination" data-testid="tarjetas-pagination"></div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Transacciones -->
+      <section data-testid="panel-transacciones" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <h2 class="text-xl font-bold text-slate-800">Transacciones</h2>
+            <span id="transacciones-total" data-testid="transacciones-total" class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">0 de 0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filter-tx-tipo" data-testid="filter-tx-tipo" aria-label="Filtrar por tipo" class="bg-white border border-gray-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="todos">Todos los tipos</option>
+              <option value="transferencia">Transferencia</option>
+              <option value="recarga">Recarga</option>
+            </select>
+            <select id="filter-tx-estado" data-testid="filter-tx-estado" aria-label="Filtrar por estado" class="bg-white border border-gray-200 text-slate-700 rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="todos">Todos los estados</option>
+              <option value="CONFIRMADA">Confirmada</option>
+              <option value="FALLIDA">Fallida</option>
+            </select>
+            <button
+              id="btn-nueva-transaccion"
+              type="button"
+              data-testid="btn-nueva-transaccion"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-md transition-colors"
+            >
+              Nueva Transacción
             </button>
-            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center border border-purple-200">
-              <span class="text-purple-700 font-bold text-sm">US</span>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full flex flex-col md:flex-row gap-8">
-        <div class="md:w-2/3 flex flex-col gap-6">
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h2 class="text-lg font-bold text-slate-800 mb-4">Mis Cuentas</h2>
-            <div v-if="cuentas.length === 0" class="text-slate-500 text-sm italic">
-              No hay cuentas disponibles. Usa el botón "Poblar Datos".
-            </div>
-            <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div v-for="cuenta in cuentas.slice(0, 4)" :key="cuenta.id" class="bg-gradient-to-br from-purple-600 to-purple-800 rounded-xl p-5 text-white shadow-md relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white opacity-10 rounded-full blur-xl"></div>
-                <div class="text-purple-100 text-sm font-medium mb-1">Cuenta Deuna</div>
-                <div class="text-2xl font-bold mb-4">${{ Number(cuenta.saldo).toFixed(2) }}</div>
-                <div class="flex justify-between items-end">
-                  <div class="text-sm font-medium opacity-90">{{ cuenta.numero_cuenta }}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="flex border-b border-gray-100">
-              <button @click="activeTab = 'transferir'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'transferir' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Transferir Dinero
-              </button>
-              <button @click="activeTab = 'recargar'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'recargar' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Recargar Cuenta
-              </button>
-              <button @click="activeTab = 'clientes'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'clientes' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Clientes (CRUD)
-              </button>
-              <button @click="activeTab = 'tarjetas'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'tarjetas' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Tarjetas (CRUD)
-              </button>
-              <button @click="activeTab = 'cuentas'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'cuentas' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Cuentas (CRUD)
-              </button>
-              <button @click="activeTab = 'transacciones'" :class="['flex-1 py-4 text-center font-bold text-sm transition-colors', activeTab === 'transacciones' ? 'text-purple-600 border-b-2 border-purple-600 bg-purple-50/50' : 'text-slate-500 hover:text-slate-700 hover:bg-gray-50']">
-                Transacciones (CRUD)
-              </button>
-            </div>
-
-            <div class="p-6 md:p-8">
-              <!-- Transferir -->
-              <div v-if="activeTab === 'transferir'" class="animation-fade-in">
-                <h3 class="text-xl font-bold text-slate-800 mb-6">Enviar Dinero</h3>
-                <form @submit.prevent="transferir" class="space-y-5">
-                  <div>
-                    <label for="transfer-origen" class="block text-sm font-semibold text-slate-700 mb-1">Cuenta Origen</label>
-                    <select id="transfer-origen" v-model="transferForm.origen" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                      <option value="" disabled>Seleccione una cuenta</option>
-                      <option v-for="c in cuentas" :key="c.id" :value="c.numero_cuenta">{{ c.numero_cuenta }} - Saldo: ${{ Number(c.saldo).toFixed(2) }}</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="transfer-destino" class="block text-sm font-semibold text-slate-700 mb-1">Cuenta Destino (Alias o Número)</label>
-                    <input id="transfer-destino" type="text" v-model="transferForm.destino" placeholder="Número de cuenta o alias" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                  </div>
-                  <div>
-                    <label for="transfer-monto" class="block text-sm font-semibold text-slate-700 mb-1">Monto a Transferir ($)</label>
-                    <div class="relative">
-                      <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <span class="text-slate-400 font-bold">$</span>
-                      </div>
-                      <input id="transfer-monto" type="number" step="0.01" min="0.01" v-model="transferForm.monto" placeholder="0.00" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl pl-8 pr-4 py-3 font-semibold text-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                  </div>
-                  <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-purple-600/30 transition-all transform active:scale-95 flex justify-center items-center gap-2 mt-4">
-                    <span>Confirmar Transferencia</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                  </button>
-                </form>
-              </div>
-
-              <!-- Recargar -->
-              <div v-if="activeTab === 'recargar'" class="animation-fade-in">
-                <h3 class="text-xl font-bold text-slate-800 mb-6">Recargar Saldo</h3>
-                <form @submit.prevent="recargar" class="space-y-5">
-                  <div>
-                    <label for="recarga-cuenta" class="block text-sm font-semibold text-slate-700 mb-1">Cuenta a Recargar</label>
-                    <select id="recarga-cuenta" v-model="recargaForm.numero_cuenta" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                      <option value="" disabled>Seleccione una cuenta</option>
-                      <option v-for="c in cuentas" :key="c.id" :value="c.numero_cuenta">{{ c.numero_cuenta }} - Saldo: ${{ Number(c.saldo).toFixed(2) }}</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="recarga-tarjeta" class="block text-sm font-semibold text-slate-700 mb-1">Método de Pago (Tarjeta)</label>
-                    <select id="recarga-tarjeta" v-model="recargaForm.numero_tarjeta" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                      <option value="" disabled>Seleccione una tarjeta</option>
-                      <option v-for="t in (todasTarjetas.length ? todasTarjetas : tarjetas)" :key="t.id" :value="t.numero_tarjeta">{{ t.banco }} - ****{{ t.numero_tarjeta.slice(-4) }}</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="recarga-monto" class="block text-sm font-semibold text-slate-700 mb-1">Monto a Recargar ($)</label>
-                    <div class="relative">
-                      <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <span class="text-slate-400 font-bold">$</span>
-                      </div>
-                      <input id="recarga-monto" type="number" step="0.01" min="0.01" v-model="recargaForm.monto" placeholder="0.00" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl pl-8 pr-4 py-3 font-semibold text-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                  </div>
-                  <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-purple-600/30 transition-all transform active:scale-95 flex justify-center items-center gap-2 mt-4">
-                    <span>Confirmar Recarga</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-                  </button>
-                </form>
-              </div>
-
-              <!-- Pestaña CRUD Clientes -->
-              <div v-if="activeTab === 'clientes'" class="animation-fade-in space-y-6">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <h3 class="text-xl font-bold text-slate-800">
-                      {{ isEditing ? 'Editar Cliente' : 'Registrar Nuevo Cliente' }}
-                    </h3>
-                    <p class="text-xs text-slate-500">Módulo CRUD conectado en tiempo real con MongoDB</p>
-                  </div>
-                  <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">
-                    {{ totalClientes }} Registrados
-                  </span>
-                </div>
-
-                <form @submit.prevent="guardarCliente" class="space-y-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label for="cliente-nombre" class="block text-xs font-semibold text-slate-700 mb-1">Nombre Completo</label>
-                      <input id="cliente-nombre" type="text" v-model="clienteForm.nombre" placeholder="Ej: Carlos Rivera" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="cliente-email" class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico</label>
-                      <input id="cliente-email" type="email" v-model="clienteForm.email" placeholder="ejemplo@email.com" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="cliente-telefono" class="block text-xs font-semibold text-slate-700 mb-1">Teléfono (10 dígitos)</label>
-                      <input id="cliente-telefono" type="tel" v-model="clienteForm.telefono" placeholder="0991234567" required pattern="09[0-9]{8}" title="Debe empezar con 09 y tener 10 dígitos" class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                  </div>
-
-                  <div class="flex gap-2 justify-end pt-1">
-                    <button v-if="isEditing" type="button" @click="cancelarEdicion" class="px-3 py-2 bg-gray-200 hover:bg-gray-300 text-slate-700 rounded-lg text-xs font-bold transition-all">
-                      Cancelar
-                    </button>
-                    <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow-md shadow-purple-600/30 transition-all flex items-center gap-1.5">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                      <span>{{ isEditing ? 'Guardar Cambios' : 'Registrar Cliente' }}</span>
-                    </button>
-                  </div>
-                </form>
-
-                <div class="rounded-xl border border-gray-100 overflow-hidden relative bg-white">
-                  <div :class="['overflow-x-auto transition-opacity duration-200', loadingClientes ? 'opacity-50 pointer-events-none' : '']">
-                    <table class="w-full text-left text-xs">
-                      <thead class="bg-gray-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-gray-100">
-                        <tr>
-                          <th class="px-3 py-2.5">ID</th>
-                          <th class="px-3 py-2.5">Nombre</th>
-                          <th class="px-3 py-2.5">Email</th>
-                          <th class="px-3 py-2.5">Teléfono</th>
-                          <th class="px-3 py-2.5 text-right">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-gray-100 text-slate-700">
-                        <tr v-for="c in clientes" :key="c.id" class="hover:bg-purple-50/30 transition-colors">
-                          <td class="px-3 py-2.5 font-bold text-purple-700">#{{ c.id }}</td>
-                          <td class="px-3 py-2.5 font-medium">{{ c.nombre }}</td>
-                          <td class="px-3 py-2.5 text-slate-500">{{ c.email }}</td>
-                          <td class="px-3 py-2.5 text-slate-500">{{ c.telefono }}</td>
-                          <td class="px-3 py-2.5 text-right space-x-1">
-                            <button @click="editarCliente(c)" title="Editar" class="p-1 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                            </button>
-                            <button @click="eliminarCliente(c.id)" title="Eliminar" class="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr v-if="clientes.length === 0">
-                          <td colspan="5" class="px-3 py-6 text-center text-slate-400 italic">No hay clientes registrados.</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <app-pagination
-                    :current-page="clientePage"
-                    :total-pages="clienteTotalPages"
-                    :total="totalClientes"
-                    :limit="6"
-                    :loading="loadingClientes"
-                    @change-page="cambiarPaginaCliente"
-                  ></app-pagination>
-                </div>
-              </div>
-
-              <!-- Pestaña CRUD Cuentas -->
-              <div v-if="activeTab === 'cuentas'" class="animation-fade-in space-y-6">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <h3 class="text-xl font-bold text-slate-800">
-                      {{ isEditingCuenta ? 'Editar Cuenta' : 'Registrar Nueva Cuenta' }}
-                    </h3>
-                    <p class="text-xs text-slate-500">Módulo CRUD de Cuentas en tiempo real con MongoDB</p>
-                  </div>
-                  <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">
-                    {{ cuentas.length }} Registradas
-                  </span>
-                </div>
-
-                <form @submit.prevent="guardarCuenta" class="space-y-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div>
-                      <label for="cuenta-cliente" class="block text-xs font-semibold text-slate-700 mb-1">Cliente Propietario</label>
-                      <select id="cuenta-cliente" v-model="cuentaForm.cliente_id" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                        <option value="" disabled>Seleccione un cliente</option>
-                        <option v-for="c in (todosClientes.length ? todosClientes : clientes)" :key="c.id" :value="c.id">
-                          #{{ c.id }} - {{ c.nombre }}
-                        </option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="cuenta-numero" class="block text-xs font-semibold text-slate-700 mb-1">Número de Cuenta</label>
-                      <input id="cuenta-numero" type="text" v-model="cuentaForm.numero_cuenta" placeholder="Ej: 0991234567" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="cuenta-alias" class="block text-xs font-semibold text-slate-700 mb-1">Alias / Identificador</label>
-                      <input id="cuenta-alias" type="text" v-model="cuentaForm.alias" placeholder="Ej: cuenta_personal" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="cuenta-saldo" class="block text-xs font-semibold text-slate-700 mb-1">Saldo Inicial ($)</label>
-                      <input id="cuenta-saldo" type="number" step="0.01" min="0" v-model="cuentaForm.saldo" placeholder="0.00" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                  </div>
-
-                  <div class="flex gap-2 justify-end pt-1">
-                    <button v-if="isEditingCuenta" type="button" @click="cancelarEdicionCuenta" class="px-3 py-2 bg-gray-200 hover:bg-gray-300 text-slate-700 rounded-lg text-xs font-bold transition-all">
-                      Cancelar
-                    </button>
-                    <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow-md shadow-purple-600/30 transition-all flex items-center gap-1.5">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                      <span>{{ isEditingCuenta ? 'Guardar Cambios' : 'Registrar Cuenta' }}</span>
-                    </button>
-                  </div>
-                </form>
-
-                <div class="rounded-xl border border-gray-100 overflow-hidden relative bg-white">
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs">
-                      <thead class="bg-gray-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-gray-100">
-                        <tr>
-                          <th class="px-3 py-2.5">ID</th>
-                          <th class="px-3 py-2.5">Propietario</th>
-                          <th class="px-3 py-2.5">N° Cuenta</th>
-                          <th class="px-3 py-2.5">Alias</th>
-                          <th class="px-3 py-2.5">Saldo</th>
-                          <th class="px-3 py-2.5">Estado</th>
-                          <th class="px-3 py-2.5 text-right">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-gray-100 text-slate-700">
-                        <tr v-for="c in cuentas" :key="c.id" class="hover:bg-purple-50/30 transition-colors">
-                          <td class="px-3 py-2.5 font-bold text-purple-700">#{{ c.id }}</td>
-                          <td class="px-3 py-2.5 font-medium">{{ getClienteNombre(c.cliente_id) }}</td>
-                          <td class="px-3 py-2.5 font-mono text-slate-800">{{ c.numero_cuenta }}</td>
-                          <td class="px-3 py-2.5 text-slate-600">{{ c.alias }}</td>
-                          <td class="px-3 py-2.5 font-bold text-emerald-600">${{ Number(c.saldo).toFixed(2) }}</td>
-                          <td class="px-3 py-2.5">
-                            <span :class="['px-2 py-0.5 text-[10px] font-extrabold rounded-full', c.estado_cuenta === 'ACTIVA' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800']">
-                              {{ c.estado_cuenta || 'ACTIVA' }}
-                            </span>
-                          </td>
-                          <td class="px-3 py-2.5 text-right space-x-1">
-                            <button @click="editarCuenta(c)" title="Editar" class="p-1 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                            </button>
-                            <button @click="eliminarCuenta(c.id)" title="Eliminar" class="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr v-if="cuentas.length === 0">
-                          <td colspan="7" class="px-3 py-6 text-center text-slate-400 italic">No hay cuentas registradas.</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                  <!-- Pestaña CRUD Transacciones -->
-                  <div v-if="activeTab === 'transacciones'" class="animation-fade-in space-y-6">
-                    <div class="flex items-center justify-between">
-                      <div>
-                        <h3 class="text-xl font-bold text-slate-800">
-                          {{ isEditingTransaccion ? 'Editar Transacción' : 'Registrar Nueva Transacción' }}
-                        </h3>
-                        <p class="text-xs text-slate-500">CRUD de transacciones conectado con MongoDB</p>
-                      </div>
-                      <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">
-                        {{ transacciones.length }} Registradas
-                      </span>
-                    </div>
-
-                    <form @submit.prevent="guardarTransaccion" class="space-y-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        <div>
-                          <label for="transaccion-propietario" class="block text-xs font-semibold text-slate-700 mb-1">Propietario</label>
-                          <input id="transaccion-propietario" type="text" v-model="transaccionForm.quien" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                        </div>
-                        <div>
-                          <label for="transaccion-origen" class="block text-xs font-semibold text-slate-700 mb-1">Origen</label>
-                          <input id="transaccion-origen" type="text" v-model="transaccionForm.origen" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                        </div>
-                        <div>
-                          <label for="transaccion-destino" class="block text-xs font-semibold text-slate-700 mb-1">Destino</label>
-                          <input id="transaccion-destino" type="text" v-model="transaccionForm.destino" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                        </div>
-                        <div>
-                          <label for="transaccion-monto" class="block text-xs font-semibold text-slate-700 mb-1">Monto ($)</label>
-                          <input id="transaccion-monto" type="number" step="0.01" min="0.01" v-model="transaccionForm.monto" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                        </div>
-                        <div>
-                          <label for="transaccion-comision" class="block text-xs font-semibold text-slate-700 mb-1">Comisión ($)</label>
-                          <input id="transaccion-comision" type="number" step="0.01" min="0" v-model="transaccionForm.comision" class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                        </div>
-                        <div>
-                          <label for="transaccion-tipo" class="block text-xs font-semibold text-slate-700 mb-1">Tipo</label>
-                          <select id="transaccion-tipo" v-model="transaccionForm.tipo" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                            <option value="transferencia">Transferencia</option>
-                            <option value="recarga">Recarga</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label for="transaccion-estado" class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
-                          <select id="transaccion-estado" v-model="transaccionForm.estado" class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm">
-                            <option value="CONFIRMADA">Confirmada</option>
-                            <option value="FALLIDA">Fallida</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <div class="flex gap-2 justify-end pt-1">
-                        <button v-if="isEditingTransaccion" type="button" @click="cancelarEdicionTransaccion" class="px-3 py-2 bg-gray-200 hover:bg-gray-300 text-slate-700 rounded-lg text-xs font-bold">
-                          Cancelar
-                        </button>
-                        <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold">
-                          {{ isEditingTransaccion ? 'Guardar Cambios' : 'Registrar Transacción' }}
-                        </button>
-                      </div>
-                    </form>
-
-                    <div class="rounded-xl border border-gray-100 overflow-hidden bg-white">
-                      <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                          <thead class="bg-gray-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-gray-100">
-                            <tr>
-                              <th class="px-3 py-2.5">ID</th>
-                              <th class="px-3 py-2.5">Propietario</th>
-                              <th class="px-3 py-2.5">Tipo</th>
-                              <th class="px-3 py-2.5">Origen / Destino</th>
-                              <th class="px-3 py-2.5">Monto</th>
-                              <th class="px-3 py-2.5">Estado</th>
-                              <th class="px-3 py-2.5 text-right">Acciones</th>
-                            </tr>
-                          </thead>
-                          <tbody class="divide-y divide-gray-100 text-slate-700">
-                            <tr v-for="t in transacciones" :key="t._id" class="hover:bg-purple-50/30">
-                              <td class="px-3 py-2.5 font-bold text-purple-700">#{{ t.id || t._id }}</td>
-                              <td class="px-3 py-2.5">{{ t.quien }}</td>
-                              <td class="px-3 py-2.5 capitalize">{{ t.tipo }}</td>
-                              <td class="px-3 py-2.5">{{ t.origen }} → {{ t.destino }}</td>
-                              <td class="px-3 py-2.5">${{ Number(t.monto).toFixed(2) }}</td>
-                              <td class="px-3 py-2.5">{{ t.estado }}</td>
-                              <td class="px-3 py-2.5 text-right space-x-1">
-                                <button @click="editarTransaccion(t)" title="Editar" class="p-1 text-slate-400 hover:text-purple-600 rounded">Editar</button>
-                                <button @click="eliminarTransaccion(t._id || t.id)" title="Eliminar" class="p-1 text-slate-400 hover:text-red-600 rounded">Eliminar</button>
-                              </td>
-                            </tr>
-                            <tr v-if="transacciones.length === 0">
-                              <td colspan="7" class="px-3 py-6 text-center text-slate-400 italic">No hay transacciones registradas.</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-              </div>
-
-              <!-- Pestaña CRUD Tarjetas -->
-              <div v-if="activeTab === 'tarjetas'" class="animation-fade-in space-y-6">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <h3 class="text-xl font-bold text-slate-800">
-                      {{ isEditingTarjeta ? 'Editar Tarjeta' : 'Registrar Nueva Tarjeta' }}
-                    </h3>
-                    <p class="text-xs text-slate-500">Módulo CRUD conectado en tiempo real con MongoDB</p>
-                  </div>
-                  <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">
-                    {{ totalTarjetas }} Registradas
-                  </span>
-                </div>
-
-                <form @submit.prevent="guardarTarjeta" class="space-y-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div>
-                      <label for="tarjeta-cliente" class="block text-xs font-semibold text-slate-700 mb-1">Cliente Asociado</label>
-                      <select id="tarjeta-cliente" v-model="tarjetaForm.cliente_id" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                        <option value="" disabled>Seleccione un cliente</option>
-                        <option v-for="c in (todosClientes.length ? todosClientes : clientes)" :key="c.id" :value="c.id">#{{ c.id }} - {{ c.nombre }}</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="tarjeta-banco" class="block text-xs font-semibold text-slate-700 mb-1">Banco Emisor</label>
-                      <input id="tarjeta-banco" type="text" v-model="tarjetaForm.banco" placeholder="Ej: Banco Pichincha" required class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="tarjeta-numero" class="block text-xs font-semibold text-slate-700 mb-1">Número de Tarjeta (16 dígitos)</label>
-                      <input id="tarjeta-numero" type="text" v-model="tarjetaForm.numero_tarjeta" placeholder="4111222233334444" required maxlength="16" pattern="[0-9]{16}" title="Debe contener exactamente 16 dígitos" class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                      <label for="tarjeta-vigencia" class="block text-xs font-semibold text-slate-700 mb-1">Vigencia (MM/AA)</label>
-                      <input id="tarjeta-vigencia" type="text" v-model="tarjetaForm.fecha_expiracion" placeholder="12/28" required maxlength="5" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" title="Formato MM/AA (ej: 12/28)" class="w-full bg-white border border-gray-200 text-slate-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                  </div>
-
-                  <div class="flex gap-2 justify-end pt-1">
-                    <button v-if="isEditingTarjeta" type="button" @click="cancelarEdicionTarjeta" class="px-3 py-2 bg-gray-200 hover:bg-gray-300 text-slate-700 rounded-lg text-xs font-bold transition-all">
-                      Cancelar
-                    </button>
-                    <button type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold shadow-md shadow-purple-600/30 transition-all flex items-center gap-1.5">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                      <span>{{ isEditingTarjeta ? 'Guardar Cambios' : 'Registrar Tarjeta' }}</span>
-                    </button>
-                  </div>
-                </form>
-
-                <div class="rounded-xl border border-gray-100 overflow-hidden relative bg-white">
-                  <div :class="['overflow-x-auto transition-opacity duration-200', loadingTarjetas ? 'opacity-50 pointer-events-none' : '']">
-                    <table class="w-full text-left text-xs">
-                      <thead class="bg-gray-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-gray-100">
-                        <tr>
-                          <th class="px-3 py-2.5">ID</th>
-                          <th class="px-3 py-2.5">Cliente</th>
-                          <th class="px-3 py-2.5">Banco</th>
-                          <th class="px-3 py-2.5">N° Tarjeta</th>
-                          <th class="px-3 py-2.5">Vigencia</th>
-                          <th class="px-3 py-2.5 text-right">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-gray-100 text-slate-700">
-                        <tr v-for="t in tarjetas" :key="t.id" class="hover:bg-purple-50/30 transition-colors">
-                          <td class="px-3 py-2.5 font-bold text-purple-700">#{{ t.id }}</td>
-                          <td class="px-3 py-2.5 font-medium">{{ getClienteNombre(t.cliente_id) }}</td>
-                          <td class="px-3 py-2.5 text-slate-700 font-medium">{{ t.banco }}</td>
-                          <td class="px-3 py-2.5 font-mono text-slate-600">{{ enmascararTarjeta(t.numero_tarjeta) }}</td>
-                          <td class="px-3 py-2.5 text-slate-500">{{ t.fecha_expiracion }}</td>
-                          <td class="px-3 py-2.5 text-right space-x-1">
-                            <button @click="editarTarjeta(t)" title="Editar" class="p-1 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                            </button>
-                            <button @click="eliminarTarjeta(t.id)" title="Eliminar" class="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors">
-                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr v-if="tarjetas.length === 0">
-                          <td colspan="6" class="px-3 py-6 text-center text-slate-400 italic">No hay tarjetas registradas.</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <app-pagination
-                    :current-page="tarjetaPage"
-                    :total-pages="tarjetaTotalPages"
-                    :total="totalTarjetas"
-                    :limit="6"
-                    :loading="loadingTarjetas"
-                    @change-page="cambiarPaginaTarjeta"
-                  ></app-pagination>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
-        <div class="md:w-1/3">
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
-            <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              Actividad Reciente
-            </h2>
-
-            <div v-if="transacciones.length === 0" class="text-center py-8 text-slate-400">
-              <svg class="w-12 h-12 mx-auto mb-3 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-              <p class="text-sm font-medium">No hay transacciones aún</p>
-            </div>
-
-            <div v-else class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
-              <div v-for="t in transacciones.slice(0, 10)" :key="t._id" class="flex items-center justify-between p-3 rounded-xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
-                <div class="flex items-center gap-3">
-                  <div :class="['w-10 h-10 rounded-full flex items-center justify-center shrink-0', t.tipo === 'recarga' ? 'bg-emerald-100 text-emerald-600' : 'bg-purple-100 text-purple-600']">
-                    <svg v-if="t.tipo === 'recarga'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"></path></svg>
-                    <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                  </div>
-                  <div>
-                    <p class="text-sm font-bold text-slate-800 capitalize">{{ t.tipo }}</p>
-                    <p class="text-xs text-slate-500 line-clamp-1">Hacia: {{ t.destino }}</p>
-                  </div>
-                </div>
-                <div class="text-right">
-                  <p :class="['text-sm font-bold', t.tipo === 'recarga' ? 'text-emerald-600' : 'text-slate-800']">
-                    {{ t.tipo === 'recarga' ? '+' : '' }}${{ Number(t.monto).toFixed(2) }}
-                  </p>
-                  <p v-if="t.comision > 0" class="text-xs text-red-500 font-semibold mt-0.5">
-                    Comisión: ${{ Number(t.comision).toFixed(2) }}
-                  </p>
-                  <span :class="['text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider', t.estado === 'CONFIRMADA' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700']">
-                    {{ t.estado }}
-                  </span>
-                </div>
-              </div>
-            </div>
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm" data-testid="tabla-transacciones">
+              <thead class="bg-gray-50 text-slate-500 text-xs uppercase tracking-wider font-semibold border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-3">Titular</th>
+                  <th class="px-4 py-3">Origen -> Destino</th>
+                  <th class="px-4 py-3">Monto</th>
+                  <th class="px-4 py-3">Comisión</th>
+                  <th class="px-4 py-3">Tipo</th>
+                  <th class="px-4 py-3">Estado</th>
+                  <th class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-transacciones" class="divide-y text-slate-700"></tbody>
+            </table>
           </div>
         </div>
-      </main>
+      </section>
+    </main>
 
-      <transition name="toast">
-        <div v-if="notification.show" class="fixed bottom-6 right-6 max-w-sm w-full bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden flex items-start z-50">
-          <div :class="['w-2 h-full absolute left-0 top-0 bottom-0', notification.type === 'success' ? 'bg-emerald-500' : 'bg-red-500']"></div>
-          <div class="pl-6 pr-4 py-4 flex items-start gap-3 w-full">
-            <svg v-if="notification.type === 'success'" class="w-6 h-6 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <svg v-else class="w-6 h-6 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            <div class="flex-grow">
-              <h4 :class="['text-sm font-bold', notification.type === 'success' ? 'text-emerald-700' : 'text-red-700']">
-                {{ notification.type === 'success' ? '¡Éxito!' : 'Error' }}
-              </h4>
-              <p class="text-sm text-slate-600 mt-1">{{ notification.message }}</p>
-            </div>
-          </div>
+    <!-- Modal Cliente -->
+    <div id="modal-cliente" data-testid="modal-cliente" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xl w-full max-w-md p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-cliente-title" class="text-lg font-bold text-slate-800">Nuevo Cliente</h3>
+          <button type="button" data-close-modal="modal-cliente" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1">Cerrar</button>
         </div>
-      </transition>
+        <form id="form-cliente" data-testid="form-cliente" class="space-y-4">
+          <div>
+            <label for="cliente-nombre" class="block text-sm font-semibold text-slate-700 mb-1">Nombre Completo</label>
+            <input id="cliente-nombre" data-testid="cliente-nombre" type="text" placeholder="Ej: Carlos Rivera" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2" />
+          </div>
+          <div>
+            <label for="cliente-email" class="block text-sm font-semibold text-slate-700 mb-1">Correo Electrónico</label>
+            <input id="cliente-email" data-testid="cliente-email" type="email" placeholder="ejemplo@email.com" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2" />
+          </div>
+          <div>
+            <label for="cliente-telefono" class="block text-sm font-semibold text-slate-700 mb-1">Teléfono (10 dígitos)</label>
+            <input id="cliente-telefono" data-testid="cliente-telefono" type="tel" placeholder="0991234567" required pattern="09[0-9]{8}" class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close-modal="modal-cliente" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl text-sm font-semibold">Cancelar</button>
+            <button id="btn-submit-cliente" data-testid="btn-submit-cliente" type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">Registrar Cliente</button>
+          </div>
+        </form>
+      </div>
     </div>
 
-    <script>
-      // 1. PRIMERO desestructurar las utilidades de Vue
-      const { createApp, ref, reactive, onMounted } = Vue;
-
-      // 2. Definir endpoints
-      const API = {
-        seed: '/api/deuna/seed',
-        cuentas: '/api/deuna/cuentas',
-        tarjetas: '/api/deuna/tarjetas',
-        transacciones: '/api/deuna/transacciones',
-        transferir: '/api/deuna/transferencia',
-        recargar: '/api/deuna/recarga',
-        clientes: '/api/deuna/clientes'
-      };
-
-      function enmascararTarjeta(num) {
-        if (!num) return '**** **** **** ****';
-        const clean = String(num).replace(/\s+/g, '');
-        const last4 = clean.slice(-4);
-        return `**** **** **** ${last4}`;
-      }
-
-      // 3. Crear la app
-      const app = createApp({
-        setup() {
-          const activeTab = ref('transferir');
-          const transferForm = reactive({ origen: '', destino: '', monto: '' });
-          const recargaForm = reactive({ numero_cuenta: '', numero_tarjeta: '', monto: '' });
-          const clienteForm = reactive({ id: null, nombre: '', email: '', telefono: '' });
-          const isEditing = ref(false);
-          const tarjetaForm = reactive({ id: null, cliente_id: '', banco: '', numero_tarjeta: '', fecha_expiracion: '' });
-          const isEditingTarjeta = ref(false);
-          const cuentaForm = reactive({ id: null, cliente_id: '', numero_cuenta: '', alias: '', saldo: 0, estado_cuenta: 'ACTIVA' });
-          const isEditingCuenta = ref(false);
-          const transaccionForm = reactive({
-            id: null, quien: '', origen: '', destino: '', monto: '', comision: 0,
-            tipo: 'transferencia', estado: 'CONFIRMADA'
-          });
-          const isEditingTransaccion = ref(false);
-
-          const notification = reactive({ show: false, message: '', type: 'success' });
-          const cuentas = ref([]);
-          const transacciones = ref([]);
-
-          // Paginación y estado Clientes
-          const clientes = ref([]);
-          const todosClientes = ref([]);
-          const totalClientes = ref(0);
-          const clienteTotalPages = ref(1);
-          const clientePage = ref(1);
-          const loadingClientes = ref(false);
-
-          // Paginación y estado Tarjetas
-          const tarjetas = ref([]);
-          const todasTarjetas = ref([]);
-          const totalTarjetas = ref(0);
-          const tarjetaTotalPages = ref(1);
-          const tarjetaPage = ref(1);
-          const loadingTarjetas = ref(false);
-
-          function showNotification(message, type = 'success') {
-            notification.message = message;
-            notification.type = type;
-            notification.show = true;
-            setTimeout(() => {
-              notification.show = false;
-            }, 4000);
-          }
-
-          async function seedData() {
-            try {
-              const res = await fetch(API.seed, { method: 'POST' });
-              const data = await res.json();
-              if (res.ok) {
-                showNotification(data.message, 'success');
-                clientePage.value = 1;
-                tarjetaPage.value = 1;
-                fetchData();
-              } else {
-                showNotification(data.error || 'Error al poblar base de datos', 'error');
-              }
-            } catch (error) {
-              console.error('Error al poblar datos:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function fetchCatalogos() {
-            try {
-              const [allC, allT] = await Promise.all([
-                fetch(`${API.clientes}?all=true`).then((r) => r.json()),
-                fetch(`${API.tarjetas}?all=true`).then((r) => r.json())
-              ]);
-              todosClientes.value = Array.isArray(allC) ? allC : (allC.clientes || allC.data || []);
-              todasTarjetas.value = Array.isArray(allT) ? allT : (allT.tarjetas || allT.data || []);
-
-              if (todosClientes.value.length > 0 && !tarjetaForm.cliente_id) {
-                tarjetaForm.cliente_id = todosClientes.value[0].id;
-              }
-              if (todasTarjetas.value.length > 0 && !recargaForm.numero_tarjeta) {
-                recargaForm.numero_tarjeta = todasTarjetas.value[0].numero_tarjeta;
-              }
-            } catch (error) {
-              console.error('Error fetching catalogos:', error);
-            }
-          }
-
-          async function fetchClientes(page = clientePage.value) {
-            loadingClientes.value = true;
-            try {
-              const res = await fetch(`${API.clientes}?page=${page}&limit=6`).then((r) => r.json());
-              clientes.value = res.clientes || res.data || [];
-              totalClientes.value = typeof res.total === 'number' ? res.total : clientes.value.length;
-              clienteTotalPages.value = typeof res.totalPages === 'number' ? res.totalPages : 1;
-              clientePage.value = typeof res.currentPage === 'number' ? res.currentPage : page;
-            } catch (error) {
-              console.error('Error fetching clientes:', error);
-            } finally {
-              loadingClientes.value = false;
-            }
-          }
-
-          async function fetchTarjetas(page = tarjetaPage.value) {
-            loadingTarjetas.value = true;
-            try {
-              const res = await fetch(`${API.tarjetas}?page=${page}&limit=6`).then((r) => r.json());
-              tarjetas.value = res.tarjetas || res.data || [];
-              totalTarjetas.value = typeof res.total === 'number' ? res.total : tarjetas.value.length;
-              tarjetaTotalPages.value = typeof res.totalPages === 'number' ? res.totalPages : 1;
-              tarjetaPage.value = typeof res.currentPage === 'number' ? res.currentPage : page;
-            } catch (error) {
-              console.error('Error fetching tarjetas:', error);
-            } finally {
-              loadingTarjetas.value = false;
-            }
-          }
-
-          async function fetchData() {
-            try {
-              const [rCuentas, rTrans] = await Promise.all([
-                fetch(API.cuentas).then((res) => res.json()),
-                fetch(API.transacciones).then((res) => res.json())
-              ]);
-              cuentas.value = rCuentas || [];
-              transacciones.value = rTrans || [];
-
-              if (cuentas.value.length > 0 && !transferForm.origen) {
-                transferForm.origen = cuentas.value[0].numero_cuenta;
-                recargaForm.numero_cuenta = cuentas.value[0].numero_cuenta;
-              }
-
-              await Promise.all([
-                fetchClientes(clientePage.value),
-                fetchTarjetas(tarjetaPage.value),
-                fetchCatalogos()
-              ]);
-            } catch (error) {
-              console.error('Error fetching data:', error);
-            }
-          }
-
-          function cambiarPaginaCliente(page) {
-            if (page < 1 || page > clienteTotalPages.value || page === clientePage.value) return;
-            clientePage.value = page;
-            fetchClientes(page);
-          }
-
-          function cambiarPaginaTarjeta(page) {
-            if (page < 1 || page > tarjetaTotalPages.value || page === tarjetaPage.value) return;
-            tarjetaPage.value = page;
-            fetchTarjetas(page);
-          }
-
-          async function transferir() {
-            try {
-              const res = await fetch(API.transferir, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  origen: transferForm.origen,
-                  destino: transferForm.destino,
-                  monto: Number.parseFloat(transferForm.monto)
-                })
-              });
-              const data = await res.json();
-              if (res.ok) {
-                showNotification('Transferencia exitosa!', 'success');
-                transferForm.destino = '';
-                transferForm.monto = '';
-                fetchData();
-              } else {
-                showNotification(data.error || 'Error en transferencia', 'error');
-              }
-            } catch (error) {
-              console.error('Error al realizar la transferencia:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function recargar() {
-            try {
-              const res = await fetch(API.recargar, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  numero_cuenta: recargaForm.numero_cuenta,
-                  numero_tarjeta: recargaForm.numero_tarjeta,
-                  monto: Number.parseFloat(recargaForm.monto)
-                })
-              });
-              const data = await res.json();
-              if (res.ok) {
-                showNotification('Recarga exitosa!', 'success');
-                recargaForm.monto = '';
-                fetchData();
-              } else {
-                showNotification(data.error || 'Error en recarga', 'error');
-              }
-            } catch (error) {
-              console.error('Error al realizar la recarga:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          function editarCliente(c) {
-            isEditing.value = true;
-            clienteForm.id = c.id;
-            clienteForm.nombre = c.nombre;
-            clienteForm.email = c.email;
-            clienteForm.telefono = c.telefono;
-          }
-
-          function cancelarEdicion() {
-            isEditing.value = false;
-            clienteForm.id = null;
-            clienteForm.nombre = '';
-            clienteForm.email = '';
-            clienteForm.telefono = '';
-          }
-
-          async function guardarCliente() {
-            try {
-              const method = isEditing.value ? 'PUT' : 'POST';
-              const url = isEditing.value ? `${API.clientes}/${clienteForm.id}` : API.clientes;
-              const res = await fetch(url, {
-                method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  nombre: clienteForm.nombre,
-                  email: clienteForm.email,
-                  telefono: clienteForm.telefono
-                })
-              });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Cliente guardado exitosamente', 'success');
-                cancelarEdicion();
-                await Promise.all([
-                  fetchClientes(clientePage.value),
-                  fetchCatalogos()
-                ]);
-              } else {
-                showNotification(data.error || 'Error al procesar cliente', 'error');
-              }
-            } catch (error) {
-              console.error('Error al guardar el cliente:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function eliminarCliente(id) {
-            if (!confirm(`¿Estás seguro de eliminar al cliente #${id}?`)) return;
-            try {
-              const res = await fetch(`${API.clientes}/${id}`, { method: 'DELETE' });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Cliente eliminado con éxito', 'success');
-                if (clientes.value.length === 1 && clientePage.value > 1) {
-                  clientePage.value = clientePage.value - 1;
-                }
-                await Promise.all([
-                  fetchClientes(clientePage.value),
-                  fetchCatalogos()
-                ]);
-              } else {
-                showNotification(data.error || 'No se pudo eliminar el cliente', 'error');
-              }
-            } catch (error) {
-              console.error('Error al eliminar el cliente:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          function getClienteNombre(clienteId) {
-            const c = todosClientes.value.find((item) => item.id === Number(clienteId)) || clientes.value.find((item) => item.id === Number(clienteId));
-            return c ? c.nombre : `Cliente #${clienteId}`;
-          }
-
-          function editarTarjeta(t) {
-            isEditingTarjeta.value = true;
-            tarjetaForm.id = t.id;
-            tarjetaForm.cliente_id = t.cliente_id;
-            tarjetaForm.banco = t.banco;
-            tarjetaForm.numero_tarjeta = t.numero_tarjeta;
-            tarjetaForm.fecha_expiracion = t.fecha_expiracion;
-          }
-
-          function cancelarEdicionTarjeta() {
-            isEditingTarjeta.value = false;
-            tarjetaForm.id = null;
-            tarjetaForm.cliente_id = todosClientes.value.length > 0 ? todosClientes.value[0].id : '';
-            tarjetaForm.banco = '';
-            tarjetaForm.numero_tarjeta = '';
-            tarjetaForm.fecha_expiracion = '';
-          }
-
-          async function guardarTarjeta() {
-            try {
-              const method = isEditingTarjeta.value ? 'PUT' : 'POST';
-              const url = isEditingTarjeta.value ? `${API.tarjetas}/${tarjetaForm.id}` : API.tarjetas;
-              const res = await fetch(url, {
-                method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  cliente_id: Number(tarjetaForm.cliente_id),
-                  banco: tarjetaForm.banco,
-                  numero_tarjeta: tarjetaForm.numero_tarjeta,
-                  fecha_expiracion: tarjetaForm.fecha_expiracion
-                })
-              });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Tarjeta guardada exitosamente', 'success');
-                cancelarEdicionTarjeta();
-                await Promise.all([
-                  fetchTarjetas(tarjetaPage.value),
-                  fetchCatalogos()
-                ]);
-              } else {
-                showNotification(data.error || 'Error al procesar tarjeta', 'error');
-              }
-            } catch (error) {
-              console.error('Error al guardar la tarjeta:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function eliminarTarjeta(id) {
-            if (!confirm(`¿Estás seguro de eliminar la tarjeta #${id}?`)) return;
-            try {
-              const res = await fetch(`${API.tarjetas}/${id}`, { method: 'DELETE' });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Tarjeta eliminada con éxito', 'success');
-                if (tarjetas.value.length === 1 && tarjetaPage.value > 1) {
-                  tarjetaPage.value = tarjetaPage.value - 1;
-                }
-                await Promise.all([
-                  fetchTarjetas(tarjetaPage.value),
-                  fetchCatalogos()
-                ]);
-              } else {
-                showNotification(data.error || 'No se pudo eliminar la tarjeta', 'error');
-              }
-            } catch (error) {
-              console.error('Error al eliminar la tarjeta:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          function editarCuenta(c) {
-            isEditingCuenta.value = true;
-            cuentaForm.id = c.id;
-            cuentaForm.cliente_id = c.cliente_id;
-            cuentaForm.numero_cuenta = c.numero_cuenta;
-            cuentaForm.alias = c.alias;
-            cuentaForm.saldo = c.saldo;
-            cuentaForm.estado_cuenta = c.estado_cuenta || 'ACTIVA';
-          }
-
-          function cancelarEdicionCuenta() {
-            isEditingCuenta.value = false;
-            cuentaForm.id = null;
-            cuentaForm.cliente_id = todosClientes.value.length > 0 ? todosClientes.value[0].id : '';
-            cuentaForm.numero_cuenta = '';
-            cuentaForm.alias = '';
-            cuentaForm.saldo = 0;
-            cuentaForm.estado_cuenta = 'ACTIVA';
-          }
-
-          async function guardarCuenta() {
-            try {
-              const method = isEditingCuenta.value ? 'PUT' : 'POST';
-              const url = isEditingCuenta.value ? `${API.cuentas}/${cuentaForm.id}` : API.cuentas;
-              
-              const res = await fetch(url, {
-                method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  cliente_id: Number(cuentaForm.cliente_id || 1),
-                  numero_cuenta: cuentaForm.numero_cuenta,
-                  alias: cuentaForm.alias,
-                  saldo: Number.parseFloat(cuentaForm.saldo || 0),
-                  estado_cuenta: cuentaForm.estado_cuenta
-                })
-              });
-              const data = await res.json();
-
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Cuenta guardada exitosamente', 'success');
-                cancelarEdicionCuenta();
-                fetchData();
-              } else {
-                showNotification(data.error || 'Error al procesar la cuenta', 'error');
-              }
-            } catch (error) {
-              console.error('Error al guardar la cuenta:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function eliminarCuenta(id) {
-            if (!confirm(`¿Estás seguro de eliminar la cuenta #${id}?`)) return;
-            try {
-              const res = await fetch(`${API.cuentas}/${id}`, { method: 'DELETE' });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Cuenta eliminada con éxito', 'success');
-                fetchData();
-              } else {
-                showNotification(data.error || 'No se pudo eliminar la cuenta', 'error');
-              }
-            } catch (error) {
-              console.error('Error al eliminar la cuenta:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          function editarTransaccion(t) {
-            isEditingTransaccion.value = true;
-            transaccionForm.id = t._id || t.id;
-            transaccionForm.quien = t.quien || '';
-            transaccionForm.origen = t.origen || '';
-            transaccionForm.destino = t.destino || '';
-            transaccionForm.monto = t.monto;
-            transaccionForm.comision = t.comision || 0;
-            transaccionForm.tipo = t.tipo || 'transferencia';
-            transaccionForm.estado = t.estado || 'CONFIRMADA';
-          }
-
-          function cancelarEdicionTransaccion() {
-            isEditingTransaccion.value = false;
-            transaccionForm.id = null;
-            transaccionForm.quien = '';
-            transaccionForm.origen = '';
-            transaccionForm.destino = '';
-            transaccionForm.monto = '';
-            transaccionForm.comision = 0;
-            transaccionForm.tipo = 'transferencia';
-            transaccionForm.estado = 'CONFIRMADA';
-          }
-
-          async function guardarTransaccion() {
-            try {
-              const method = isEditingTransaccion.value ? 'PUT' : 'POST';
-              const url = isEditingTransaccion.value
-                ? `${API.transacciones}/${transaccionForm.id}`
-                : API.transacciones;
-              const res = await fetch(url, {
-                method,
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  quien: transaccionForm.quien,
-                  origen: transaccionForm.origen,
-                  destino: transaccionForm.destino,
-                  monto: Number(transaccionForm.monto),
-                  comision: Number(transaccionForm.comision || 0),
-                  tipo: transaccionForm.tipo,
-                  estado: transaccionForm.estado
-                })
-              });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Transacción guardada exitosamente', 'success');
-                cancelarEdicionTransaccion();
-                await fetchData();
-              } else {
-                showNotification(data.error || 'Error al procesar transacción', 'error');
-              }
-            } catch (error) {
-              console.error('Error al guardar la transacción:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          async function eliminarTransaccion(id) {
-            if (!confirm('¿Estás seguro de eliminar esta transacción?')) return;
-            try {
-              const res = await fetch(`${API.transacciones}/${id}`, { method: 'DELETE' });
-              const data = await res.json();
-              if (res.ok && data.ok) {
-                showNotification(data.message || 'Transacción eliminada exitosamente', 'success');
-                await fetchData();
-              } else {
-                showNotification(data.error || 'No se pudo eliminar la transacción', 'error');
-              }
-            } catch (error) {
-              console.error('Error al eliminar la transacción:', error);
-              showNotification('Error de conexión', 'error');
-            }
-          }
-
-          onMounted(() => {
-            fetchData();
-          });
-
-          return {
-            activeTab,
-            transferForm,
-            recargaForm,
-            clienteForm,
-            isEditing,
-            tarjetaForm,
-            isEditingTarjeta,
-            cuentaForm,
-            isEditingCuenta,
-            transaccionForm,
-            isEditingTransaccion,
-            notification,
-            cuentas,
-            tarjetas,
-            todasTarjetas,
-            transacciones,
-            clientes,
-            todosClientes,
-            totalClientes,
-            clienteTotalPages,
-            clientePage,
-            loadingClientes,
-            totalTarjetas,
-            tarjetaTotalPages,
-            tarjetaPage,
-            loadingTarjetas,
-            cambiarPaginaCliente,
-            cambiarPaginaTarjeta,
-            transferir,
-            recargar,
-            editarCliente,
-            cancelarEdicion,
-            guardarCliente,
-            eliminarCliente,
-            enmascararTarjeta,
-            getClienteNombre,
-            editarTarjeta,
-            cancelarEdicionTarjeta,
-            guardarTarjeta,
-            eliminarTarjeta,
-            editarCuenta,
-            cancelarEdicionCuenta,
-            guardarCuenta,
-            eliminarCuenta,
-            editarTransaccion,
-            cancelarEdicionTransaccion,
-            guardarTransaccion,
-            eliminarTransaccion,
-            seedData,
-            fetchData
-          };
-        }
-      });
-
-      app.component('app-pagination', {
-        props: {
-          currentPage: { type: Number, required: true },
-          totalPages: { type: Number, required: true },
-          total: { type: Number, required: true },
-          limit: { type: Number, default: 6 },
-          loading: { type: Boolean, default: false }
-        },
-        emits: ['change-page'],
-        template: `
-          <div v-if="total > 0" class="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-white border-t border-gray-100 text-xs select-none">
-            <div class="text-slate-500 font-medium">
-              Mostrando <span class="font-bold text-slate-700">{{ startRecord }}-{{ endRecord }}</span> de <span class="font-bold text-slate-700">{{ total }}</span> registros
+    <!-- Modal Cuenta -->
+    <div id="modal-cuenta" data-testid="modal-cuenta" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xl w-full max-w-lg p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-cuenta-title" class="text-lg font-bold text-slate-800">Nueva Cuenta</h3>
+          <button type="button" data-close-modal="modal-cuenta" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1">Cerrar</button>
+        </div>
+        <form id="form-cuenta" data-testid="form-cuenta" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cuenta-cliente" class="block text-sm font-semibold text-slate-700 mb-1">Cliente Propietario</label>
+              <select id="cuenta-cliente" data-testid="cuenta-cliente" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2"></select>
             </div>
-            <div v-if="totalPages > 1" class="flex items-center gap-1">
-              <button
-                type="button"
-                @click="$emit('change-page', currentPage - 1)"
-                :disabled="currentPage <= 1 || loading"
-                title="Página anterior"
-                class="px-2.5 py-1.5 rounded-lg border border-gray-200 text-slate-600 font-semibold hover:bg-gray-50 hover:text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-                </svg>
-                <span class="hidden sm:inline">Anterior</span>
-              </button>
-
-              <template v-for="(p, idx) in visiblePages" :key="idx">
-                <span v-if="p === '...'" class="px-1.5 py-1 text-slate-400 font-semibold">...</span>
-                <button
-                  v-else
-                  type="button"
-                  @click="$emit('change-page', p)"
-                  :disabled="loading"
-                  :class="['w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center', p === currentPage ? 'bg-purple-600 text-white shadow-sm shadow-purple-600/30' : 'text-slate-600 hover:bg-purple-50 hover:text-purple-600 border border-transparent hover:border-purple-100']">
-                  {{ p }}
-                </button>
-              </template>
-
-              <button
-                type="button"
-                @click="$emit('change-page', currentPage + 1)"
-                :disabled="currentPage >= totalPages || loading"
-                title="Página siguiente"
-                class="px-2.5 py-1.5 rounded-lg border border-gray-200 text-slate-600 font-semibold hover:bg-gray-50 hover:text-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1">
-                <span class="hidden sm:inline">Siguiente</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </button>
+            <div>
+              <label for="cuenta-banco" class="block text-sm font-semibold text-slate-700 mb-1">Banco</label>
+              <input id="cuenta-banco" data-testid="cuenta-banco" type="text" placeholder="Banco Pichincha" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="cuenta-numero" class="block text-sm font-semibold text-slate-700 mb-1">Número de Cuenta</label>
+              <input id="cuenta-numero" data-testid="cuenta-numero" type="text" placeholder="0991234567" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="cuenta-alias" class="block text-sm font-semibold text-slate-700 mb-1">Alias</label>
+              <input id="cuenta-alias" data-testid="cuenta-alias" type="text" placeholder="mi_alias" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="cuenta-saldo" class="block text-sm font-semibold text-slate-700 mb-1">Saldo ($)</label>
+              <input id="cuenta-saldo" data-testid="cuenta-saldo" type="number" step="0.01" min="0" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="cuenta-estado" class="block text-sm font-semibold text-slate-700 mb-1">Estado</label>
+              <select id="cuenta-estado" data-testid="cuenta-estado" class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2">
+                <option value="ACTIVA">ACTIVA</option>
+                <option value="BLOQUEADA">BLOQUEADA</option>
+              </select>
             </div>
           </div>
-        `,
-        computed: {
-          startRecord() {
-            if (this.total === 0) return 0;
-            return (this.currentPage - 1) * this.limit + 1;
-          },
-          endRecord() {
-            return Math.min(this.total, this.currentPage * this.limit);
-          },
-          visiblePages() {
-            const total = this.totalPages;
-            const current = this.currentPage;
-            if (total <= 7) {
-              return Array.from({ length: total }, (_, i) => i + 1);
-            }
-            if (current <= 3) {
-              return [1, 2, 3, 4, '...', total];
-            }
-            if (current >= total - 2) {
-              return [1, '...', total - 3, total - 2, total - 1, total];
-            }
-            return [1, '...', current - 1, current, current + 1, '...', total];
-          }
-        }
-      });
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close-modal="modal-cuenta" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl text-sm font-semibold">Cancelar</button>
+            <button id="btn-submit-cuenta" data-testid="btn-submit-cuenta" type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">Registrar Cuenta</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
-      app.mount('#app');
-    </script>
+    <!-- Modal Tarjeta -->
+    <div id="modal-tarjeta" data-testid="modal-tarjeta" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xl w-full max-w-md p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-tarjeta-title" class="text-lg font-bold text-slate-800">Nueva Tarjeta</h3>
+          <button type="button" data-close-modal="modal-tarjeta" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1">Cerrar</button>
+        </div>
+        <form id="form-tarjeta" data-testid="form-tarjeta" class="space-y-4">
+          <div>
+            <label for="tarjeta-cliente" class="block text-sm font-semibold text-slate-700 mb-1">Cliente Titular</label>
+            <select id="tarjeta-cliente" data-testid="tarjeta-cliente" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2"></select>
+          </div>
+          <div>
+            <label for="tarjeta-banco" class="block text-sm font-semibold text-slate-700 mb-1">Banco Emisor</label>
+            <input id="tarjeta-banco" data-testid="tarjeta-banco" type="text" placeholder="Banco Pichincha" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2" />
+          </div>
+          <div>
+            <label for="tarjeta-numero" class="block text-sm font-semibold text-slate-700 mb-1">Número de Tarjeta (16 dígitos)</label>
+            <input id="tarjeta-numero" data-testid="tarjeta-numero" type="text" maxlength="16" placeholder="4111222233334444" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2" />
+            <p id="tarjeta-numero-feedback" data-testid="tarjeta-numero-feedback" class="text-xs text-slate-500 mt-1">Debe contener exactamente 16 dígitos numéricos.</p>
+          </div>
+          <div>
+            <label for="tarjeta-expiracion" class="block text-sm font-semibold text-slate-700 mb-1">Fecha de Expiración (MM/AA)</label>
+            <input id="tarjeta-expiracion" data-testid="tarjeta-expiracion" type="text" maxlength="5" placeholder="12/29" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2" />
+            <p id="tarjeta-expiracion-feedback" data-testid="tarjeta-expiracion-feedback" class="text-xs text-slate-500 mt-1">Usa el formato MM/AA (ejemplo: 12/28).</p>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close-modal="modal-tarjeta" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl text-sm font-semibold">Cancelar</button>
+            <button id="btn-submit-tarjeta" data-testid="btn-submit-tarjeta" type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">Registrar Tarjeta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Transacción -->
+    <div id="modal-transaccion" data-testid="modal-transaccion" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xl w-full max-w-lg p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-tx-title" class="text-lg font-bold text-slate-800">Registrar Transacción</h3>
+          <button type="button" data-close-modal="modal-transaccion" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-1">Cerrar</button>
+        </div>
+        <form id="form-transaccion" data-testid="form-transaccion" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="tx-quien" class="block text-sm font-semibold text-slate-700 mb-1">Titular</label>
+              <input id="tx-quien" data-testid="tx-quien" type="text" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="tx-tipo" class="block text-sm font-semibold text-slate-700 mb-1">Tipo</label>
+              <select id="tx-tipo" data-testid="tx-tipo" class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2">
+                <option value="transferencia">Transferencia</option>
+                <option value="recarga">Recarga</option>
+              </select>
+            </div>
+            <div>
+              <label for="tx-origen" class="block text-sm font-semibold text-slate-700 mb-1">Origen</label>
+              <input id="tx-origen" data-testid="tx-origen" type="text" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="tx-destino" class="block text-sm font-semibold text-slate-700 mb-1">Destino</label>
+              <input id="tx-destino" data-testid="tx-destino" type="text" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="tx-monto" class="block text-sm font-semibold text-slate-700 mb-1">Monto ($)</label>
+              <input id="tx-monto" data-testid="tx-monto" type="number" step="0.01" min="0.01" required class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="tx-comision" class="block text-sm font-semibold text-slate-700 mb-1">Comisión ($)</label>
+              <input id="tx-comision" data-testid="tx-comision" type="number" step="0.01" min="0" value="0" class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2" />
+            </div>
+            <div>
+              <label for="tx-estado" class="block text-sm font-semibold text-slate-700 mb-1">Estado</label>
+              <select id="tx-estado" data-testid="tx-estado" class="w-full bg-gray-50 border border-gray-200 text-slate-800 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2">
+                <option value="CONFIRMADA">CONFIRMADA</option>
+                <option value="FALLIDA">FALLIDA</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close-modal="modal-transaccion" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl text-sm font-semibold">Cancelar</button>
+            <button id="btn-submit-tx" data-testid="btn-submit-tx" type="submit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-bold flex items-center gap-2">Guardar Transacción</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Confirmación -->
+    <div id="confirm-modal" data-testid="confirm-modal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true">
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xl w-full max-w-sm p-6 space-y-4">
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-800">Confirmar acción</h3>
+        <p id="confirm-message" class="text-sm text-slate-600"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="confirm-cancel" data-testid="confirm-cancel" type="button" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-xl text-sm font-semibold">Cancelar</button>
+          <button id="confirm-accept" data-testid="confirm-accept" type="button" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      data-testid="toast"
+      data-toast-type="success"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-5 right-5 z-60 max-w-sm w-full bg-white rounded-xl shadow-xl border border-gray-200 border-l-4 p-4"
+    >
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h4 id="toast-title" data-testid="toast-title" class="text-sm font-bold text-slate-800"></h4>
+          <p id="toast-message" data-testid="toast-message" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <button id="toast-close" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700">Cerrar</button>
+      </div>
+    </div>
   </body>
 </html>
