@@ -30,6 +30,7 @@ build/
 playwright-report/
 test-results/
 performance/*.jtl
+performance/reporte_html/
 
 # SonarQube analysis
 .scannerwork/
