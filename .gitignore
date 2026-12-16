@@ -27,6 +27,8 @@ coverage/
 dist/
 build/
 .cache/
+playwright-report/
+test-results/
 
 # SonarQube analysis
 .scannerwork/

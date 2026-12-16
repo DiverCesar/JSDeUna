@@ -9,6 +9,7 @@
     "dev": "node --watch server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:native": "node --test 'test/**/*.test.js'",
+    "test:e2e": "playwright test",
     "lint": "eslint ."
   },
   "keywords": [
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "eslint": "^10.13.0",
     "eslint-plugin-jest": "^29.17.0",
     "globals": "^17.13.0",

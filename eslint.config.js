@@ -19,7 +19,7 @@ export default [
     }
   },
   {
-    files: ['tests/**/*.js', 'tests/**/*.test.js'],
+    files: ['tests/**/*.test.js', 'tests/helpers/**/*.js'],
     plugins: {
       jest: pluginJest
     },
@@ -37,7 +37,9 @@ export default [
       'node_modules/**',
       '.scannerwork/**',
       'public/**',
-      'coverage/**'
+      'coverage/**',
+      'playwright-report/**',
+      'test-results/**'
     ]
   }
 ];
