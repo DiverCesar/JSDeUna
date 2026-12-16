@@ -3,6 +3,10 @@ export default {
   transform: {},
   testMatch: ['**/tests/**/*.test.js'],
   setupFiles: ['./tests/setupEnv.cjs'],
+  collectCoverageFrom: ['src/**/*.js'],
+  coverageReporters: ['text', 'lcov'],
+  coverageDirectory: 'coverage',
+  maxWorkers: 1,
   verbose: true,
   testTimeout: 20000
 };
