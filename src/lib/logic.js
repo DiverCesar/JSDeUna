@@ -26,3 +26,25 @@ export function serializeDocument(document) {
   if (clone._id) clone._id = String(clone._id);
   return clone;
 }
+
+export function parsePaginationParams(query = {}) {
+  let page = 1;
+  if (query.page !== undefined) {
+    const parsed = Number(query.page);
+    if (!Number.isInteger(parsed) || parsed < 1) {
+      return { error: 'El parámetro page debe ser un número entero mayor o igual a 1.' };
+    }
+    page = parsed;
+  }
+
+  let limit = 6;
+  if (query.limit !== undefined) {
+    const parsed = Number(query.limit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 100) {
+      return { error: 'El parámetro limit debe ser un número entero entre 1 y 100.' };
+    }
+    limit = parsed;
+  }
+
+  return { page, limit };
+}

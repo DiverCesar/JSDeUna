@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { closeDatabase, getCollections } from '../db_service/database.js';
+import { closeDatabase, getCollections } from '../src/db/index.js';
 import { isCardExpired } from '../src/lib/logic.js';
 
 test('CRUD Tarjetas - Pruebas completas sobre la tabla/colección', async (t) => {

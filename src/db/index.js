@@ -3,14 +3,14 @@ import { MongoClient } from 'mongodb';
 
 dotenv.config();
 
-const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/';
-const dbName = process.env.DB_NAME || 'deuna_db';
-
-let client;
-let db;
+let client = null;
+let db = null;
 
 export async function connectToDatabase() {
   if (db) return db;
+
+  const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/';
+  const dbName = process.env.DB_NAME || 'deuna_db';
 
   client = new MongoClient(mongoUri);
   await client.connect();
@@ -34,13 +34,6 @@ export async function getCollections() {
     tarjetas: connectedDb.collection('tarjetas'),
     transacciones: connectedDb.collection('transacciones')
   };
-}
-
-export function serializeCollection(doc) {
-  if (!doc) return null;
-  const serialized = { ...doc };
-  if (serialized._id) serialized._id = String(serialized._id);
-  return serialized;
 }
 
 export async function seedDatabase() {

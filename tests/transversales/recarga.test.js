@@ -1,7 +1,6 @@
 import request from 'supertest';
 import app from '../../server.js';
 import { getCollections, closeDatabase } from '../../src/db/index.js';
-import { closeDatabase as closeServiceDatabase } from '../../db_service/database.js';
 
 describe('Pruebas Transversales: Flujo de Recarga con Tarjeta', () => {
   let dbCollections;
@@ -19,7 +18,6 @@ describe('Pruebas Transversales: Flujo de Recarga con Tarjeta', () => {
 
   afterAll(async () => {
     await closeDatabase();
-    await closeServiceDatabase();
   });
 
   beforeEach(async () => {

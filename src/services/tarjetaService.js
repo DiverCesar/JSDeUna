@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
-import { getCollections } from '../../db_service/database.js';
-import { serialize } from '../../db_service/models.js';
+import { getCollections } from '../db/index.js';
+import { serializeDocument } from '../lib/logic.js';
 
 const CARD_REGEX = /^\d{16}$/;
 const EXPIRATION_REGEX = /^(0[1-9]|1[0-2])\/\d{2}$/;
@@ -35,9 +35,6 @@ function validateFechaExpiracion(value) {
   return null;
 }
 
-/**
- * Valida los datos obligatorios y formato de una tarjeta.
- */
 export function validateTarjetaData(data = {}, isUpdate = false) {
   const errors = [];
   const fields = [
@@ -57,12 +54,10 @@ export function validateTarjetaData(data = {}, isUpdate = false) {
   return errors;
 }
 
-/**
- * Construye la query de búsqueda según el parámetro (id numérico, _id ObjectId o número de tarjeta).
- */
 export function buildTarjetaQuery(param) {
   if (param === null || param === undefined) return null;
   const str = String(param).trim();
+  if (!str) return null;
 
   if (ObjectId.isValid(str) && str.length === 24) {
     return { _id: new ObjectId(str) };
@@ -79,9 +74,6 @@ export function buildTarjetaQuery(param) {
   return { numero_tarjeta: str };
 }
 
-/**
- * Obtener tarjetas paginadas con cálculo de total y páginas.
- */
 export async function getTarjetasPaginated({ page = 1, limit = 6 } = {}) {
   const pageNum = Math.max(1, Number.parseInt(page, 10) || 1);
   const limitNum = Math.min(100, Math.max(1, Number.parseInt(limit, 10) || 6));
@@ -94,10 +86,11 @@ export async function getTarjetasPaginated({ page = 1, limit = 6 } = {}) {
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / limitNum));
+  const serialized = list.map(serializeDocument);
 
   return {
-    tarjetas: list.map(serialize),
-    data: list.map(serialize),
+    tarjetas: serialized,
+    data: serialized,
     total,
     totalPages,
     currentPage: pageNum,
@@ -105,33 +98,24 @@ export async function getTarjetasPaginated({ page = 1, limit = 6 } = {}) {
   };
 }
 
-/**
- * Obtener todas las tarjetas (o paginadas si se pasan opciones).
- */
 export async function listAllTarjetas(options) {
   if (options && (options.page !== undefined || options.limit !== undefined)) {
     return getTarjetasPaginated(options);
   }
   const { tarjetas } = await getCollections();
   const list = await tarjetas.find({}).sort({ id: 1 }).toArray();
-  return list.map(serialize);
+  return list.map(serializeDocument);
 }
 
-/**
- * Obtener una tarjeta por su id numérico, _id de Mongo o número de tarjeta.
- */
 export async function getTarjeta(param) {
-  const { tarjetas } = await getCollections();
   const query = buildTarjetaQuery(param);
   if (!query) return null;
 
+  const { tarjetas } = await getCollections();
   const tarjeta = await tarjetas.findOne(query);
-  return serialize(tarjeta);
+  return serializeDocument(tarjeta);
 }
 
-/**
- * Crear una nueva tarjeta con validaciones, verificación de cliente y auto-incremento de ID.
- */
 export async function createTarjeta(payload = {}) {
   const errors = validateTarjetaData(payload, false);
   if (errors.length > 0) {
@@ -144,19 +128,16 @@ export async function createTarjeta(payload = {}) {
   const banco = payload.banco.trim();
   const fechaExpiracion = String(payload.fecha_expiracion).trim();
 
-  // Validar existencia del cliente asociado
   const clienteExiste = await clientes.findOne({ id: clienteId });
   if (!clienteExiste) {
     return { ok: false, status: 400, error: `El cliente con ID ${clienteId} no existe.` };
   }
 
-  // Validar duplicado de número de tarjeta
   const existeDuplicado = await tarjetas.findOne({ numero_tarjeta: numeroTarjeta });
   if (existeDuplicado) {
     return { ok: false, status: 409, error: 'Ya existe una tarjeta registrada con ese número de tarjeta.' };
   }
 
-  // Generar ID numérico secuencial si no se envía
   let newId = payload.id;
   if (!newId || Number.isNaN(Number(newId))) {
     const ultimo = await tarjetas.find({}).sort({ id: -1 }).limit(1).toArray();
@@ -183,13 +164,10 @@ export async function createTarjeta(payload = {}) {
     ok: true,
     status: 201,
     message: 'Tarjeta creada exitosamente',
-    tarjeta: serialize({ ...nuevaTarjeta, _id: result.insertedId })
+    tarjeta: serializeDocument({ ...nuevaTarjeta, _id: result.insertedId })
   };
 }
 
-/**
- * Actualizar los datos de una tarjeta existente.
- */
 async function getClienteIdUpdate(clientes, value) {
   if (value === undefined) return { value: undefined };
 
@@ -226,12 +204,12 @@ async function getNumeroTarjetaUpdate(tarjetas, tarjetaExistente, value) {
 }
 
 export async function updateTarjeta(param, payload = {}) {
-  const { clientes, tarjetas } = await getCollections();
   const query = buildTarjetaQuery(param);
   if (!query) {
     return { ok: false, status: 400, error: 'Identificador de tarjeta no válido.' };
   }
 
+  const { clientes, tarjetas } = await getCollections();
   const tarjetaExistente = await tarjetas.findOne(query);
   if (!tarjetaExistente) {
     return { ok: false, status: 404, error: 'Tarjeta no encontrada para actualizar.' };
@@ -280,20 +258,17 @@ export async function updateTarjeta(param, payload = {}) {
     ok: true,
     status: 200,
     message: 'Tarjeta actualizada exitosamente',
-    tarjeta: serialize(resultado)
+    tarjeta: serializeDocument(resultado)
   };
 }
 
-/**
- * Eliminar una tarjeta.
- */
 export async function deleteTarjeta(param) {
-  const { tarjetas } = await getCollections();
   const query = buildTarjetaQuery(param);
   if (!query) {
     return { ok: false, status: 400, error: 'Identificador de tarjeta no válido.' };
   }
 
+  const { tarjetas } = await getCollections();
   const tarjeta = await tarjetas.findOne(query);
   if (!tarjeta) {
     return { ok: false, status: 404, error: 'Tarjeta no encontrada para eliminar.' };

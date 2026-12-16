@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { parsePaginationParams } from '../lib/logic.js';
 import {
   createTarjeta,
   deleteTarjeta,
@@ -10,10 +11,6 @@ import {
 
 const router = Router();
 
-/**
- * GET /api/deuna/tarjetas
- * Listar tarjetas registradas con soporte de paginación (page y limit).
- */
 router.get('/api/deuna/tarjetas', async (req, res) => {
   try {
     if (req.query.all === 'true') {
@@ -21,35 +18,18 @@ router.get('/api/deuna/tarjetas', async (req, res) => {
       return res.status(200).json(data);
     }
 
-    let page = 1;
-    if (req.query.page !== undefined) {
-      const parsed = Number(req.query.page);
-      if (!Number.isInteger(parsed) || parsed < 1) {
-        return res.status(400).json({ ok: false, error: 'El parámetro page debe ser un número entero mayor o igual a 1.' });
-      }
-      page = parsed;
+    const pagination = parsePaginationParams(req.query);
+    if (pagination.error) {
+      return res.status(400).json({ ok: false, error: pagination.error });
     }
 
-    let limit = 6;
-    if (req.query.limit !== undefined) {
-      const parsed = Number(req.query.limit);
-      if (!Number.isInteger(parsed) || parsed < 1 || parsed > 100) {
-        return res.status(400).json({ ok: false, error: 'El parámetro limit debe ser un número entero entre 1 y 100.' });
-      }
-      limit = parsed;
-    }
-
-    const data = await getTarjetasPaginated({ page, limit });
+    const data = await getTarjetasPaginated(pagination);
     res.status(200).json(data);
   } catch (error) {
     res.status(500).json({ ok: false, error: error.message });
   }
 });
 
-/**
- * GET /api/deuna/tarjetas/:id
- * Consultar una tarjeta específica por id numérico, _id ObjectId o número de tarjeta.
- */
 router.get('/api/deuna/tarjetas/:id', async (req, res) => {
   try {
     const tarjeta = await getTarjeta(req.params.id);
@@ -62,10 +42,6 @@ router.get('/api/deuna/tarjetas/:id', async (req, res) => {
   }
 });
 
-/**
- * POST /api/deuna/tarjetas
- * Registrar una nueva tarjeta.
- */
 router.post('/api/deuna/tarjetas', async (req, res) => {
   try {
     const result = await createTarjeta(req.body);
@@ -75,10 +51,6 @@ router.post('/api/deuna/tarjetas', async (req, res) => {
   }
 });
 
-/**
- * PUT /api/deuna/tarjetas/:id
- * Actualizar los datos de una tarjeta existente.
- */
 router.put('/api/deuna/tarjetas/:id', async (req, res) => {
   try {
     const result = await updateTarjeta(req.params.id, req.body);
@@ -88,10 +60,6 @@ router.put('/api/deuna/tarjetas/:id', async (req, res) => {
   }
 });
 
-/**
- * DELETE /api/deuna/tarjetas/:id
- * Eliminar una tarjeta.
- */
 router.delete('/api/deuna/tarjetas/:id', async (req, res) => {
   try {
     const result = await deleteTarjeta(req.params.id);

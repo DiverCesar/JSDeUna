@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, test } from '@jest/globals';
-import { closeDatabase, getCollections } from '../../db_service/database.js';
+import { closeDatabase, getCollections } from '../../src/db/index.js';
 import {
   createTransaccion,
   deleteTransaccion,

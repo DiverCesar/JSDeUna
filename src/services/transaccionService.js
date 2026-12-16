@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
-import { getCollections } from '../../db_service/database.js';
-import { serialize } from '../../db_service/models.js';
+import { getCollections } from '../db/index.js';
+import { serializeDocument } from '../lib/logic.js';
 
 export function buildTransaccionQuery(param) {
   if (param === null || param === undefined) return null;
@@ -15,7 +15,7 @@ export function buildTransaccionQuery(param) {
 export async function listAllTransacciones() {
   const { transacciones } = await getCollections();
   const data = await transacciones.find({}).sort({ cuando: -1 }).toArray();
-  return data.map(serialize);
+  return data.map(serializeDocument);
 }
 
 export async function getTransaccion(param) {
@@ -23,7 +23,7 @@ export async function getTransaccion(param) {
   if (!query) return null;
 
   const { transacciones } = await getCollections();
-  return serialize(await transacciones.findOne(query));
+  return serializeDocument(await transacciones.findOne(query));
 }
 
 export async function createTransaccion(payload = {}) {
@@ -75,7 +75,7 @@ export async function createTransaccion(payload = {}) {
     ok: true,
     status: 201,
     message: 'Transacción creada exitosamente',
-    transaccion: serialize({ ...nuevaTransaccion, _id: result.insertedId })
+    transaccion: serializeDocument({ ...nuevaTransaccion, _id: result.insertedId })
   };
 }
 
@@ -118,7 +118,7 @@ export async function updateTransaccion(param, payload = {}) {
     ok: true,
     status: 200,
     message: 'Transacción actualizada exitosamente',
-    transaccion: serialize(result)
+    transaccion: serializeDocument(result)
   };
 }
 
