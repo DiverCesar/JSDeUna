@@ -29,6 +29,7 @@ build/
 .cache/
 playwright-report/
 test-results/
+performance/*.jtl
 
 # SonarQube analysis
 .scannerwork/
