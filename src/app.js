@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { applySecurityMiddlewares } from './config/security.js';
 import clienteRoutes from './routes/clienteRoutes.js';
 import cuentaRoutes from './routes/cuentaRoutes.js';
 import deunaRoutes from './routes/deunaRoutes.js';
@@ -12,12 +13,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const publicDir = path.resolve(__dirname, '..', 'public');
 
-export function createApp() {
+export function createApp(options = {}) {
   const app = express();
-  app.disable('x-powered-by');
 
-  app.use(express.json({ limit: '1mb' }));
-  app.use(express.urlencoded({ extended: true }));
+  applySecurityMiddlewares(app, options);
 
   app.use(clienteRoutes);
   app.use(cuentaRoutes);
