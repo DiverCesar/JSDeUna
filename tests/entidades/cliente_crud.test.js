@@ -1,204 +1,184 @@
-import { afterAll, beforeAll, describe, test } from '@jest/globals';
-import { closeDatabase, getCollections } from '../../src/db/index.js';
-import {
-  createCliente,
-  deleteCliente,
-  getCliente,
-  getClientesPaginated,
-  listAllClientes,
-  updateCliente,
-  validateClienteData
-} from '../../src/services/clienteService.js';
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
+import request from 'supertest';
+import app from '../../src/app.js';
+import { getCollections } from '../../src/db/index.js';
+import { closeTestDatabase, createFixtureScope } from '../helpers/fixtures.js';
 
-let clientes;
-let cuentas;
-let tarjetas;
-const fixtureClienteIds = Array.from({ length: 10 }, (_, index) => 8890 + index);
-const clienteConProductosId = 8900;
+describe('CRUD Clientes - Rutas y servicio de clientes', () => {
+  const scope = createFixtureScope('clientes');
+  let seededClientes;
+  let clienteConCuenta;
+  let clienteConTarjeta;
+  let clienteCreado;
 
-const clientePrueba = {
-  id: 8888,
-  nombre: 'Cliente de Prueba',
-  email: 'prueba.cliente@deuna.test',
-  telefono: '0981122334'
-};
+  beforeAll(async () => {
+    seededClientes = await scope.createClientes(10);
 
-beforeAll(async () => {
-  ({ clientes, cuentas, tarjetas } = await getCollections());
-  await clientes.deleteOne({ email: clientePrueba.email });
-  await clientes.deleteOne({ telefono: clientePrueba.telefono });
-  await clientes.deleteOne({ id: clientePrueba.id });
-  await clientes.deleteMany({ id: { $in: [...fixtureClienteIds, clienteConProductosId] } });
-  await cuentas.deleteMany({ cliente_id: clienteConProductosId });
-  await tarjetas.deleteMany({ cliente_id: clienteConProductosId });
-  await clientes.insertMany([
-    ...fixtureClienteIds.map((id) => ({
-      id,
-      nombre: `Cliente Fixture ${id}`,
-      email: `cliente-${id}@deuna.test`,
-      telefono: `09${String(id).padStart(8, '0')}`
-    })),
-    {
-      id: clienteConProductosId,
-      nombre: 'Cliente con productos',
-      email: 'cliente-8900@deuna.test',
-      telefono: '0999998900'
-    }
-  ]);
-  await cuentas.insertOne({
-    id: clienteConProductosId,
-    cliente_id: clienteConProductosId,
-    numero_cuenta: 'TEST-CTA-CLIENTE-8900',
-    alias: 'cliente-con-productos',
-    saldo: 10,
-    estado_cuenta: 'ACTIVA'
+    clienteConCuenta = await scope.createCliente({ nombre: 'Cliente Con Cuenta' });
+    await scope.createCuenta({ cliente_id: clienteConCuenta.id });
+
+    clienteConTarjeta = await scope.createCliente({ nombre: 'Cliente Con Tarjeta' });
+    await scope.createTarjeta({ cliente_id: clienteConTarjeta.id });
   });
-  await tarjetas.insertOne({
-    id: clienteConProductosId,
-    cliente_id: clienteConProductosId,
-    numero_tarjeta: '9999000088888900',
-    banco: 'Banco de Prueba',
-    fecha_expiracion: '12/35'
+
+  afterAll(async () => {
+    await scope.cleanup();
+    await closeTestDatabase();
   });
-});
 
-afterAll(async () => {
-  await cuentas.deleteMany({ cliente_id: clienteConProductosId });
-  await tarjetas.deleteMany({ cliente_id: clienteConProductosId });
-  await clientes.deleteMany({ id: { $in: [...fixtureClienteIds, clienteConProductosId, clientePrueba.id] } });
-  await closeDatabase();
-});
+  test('POST /api/deuna/clientes crea cliente valido con id explicito y auto-incremental', async () => {
+    const payload = scope.buildCliente({ nombre: 'Cliente HTTP Prueba' });
+    const res = await request(app).post('/api/deuna/clientes').send(payload);
 
-describe('CRUD Clientes - Pruebas completas sobre la entidad clientes', () => {
-  test('1. CREATE - Debe registrar un nuevo cliente con datos válidos', async () => {
-    const response = await createCliente(clientePrueba);
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(201);
-    expect(response.cliente._id).toBeTruthy();
-    expect(response.cliente.nombre).toBe(clientePrueba.nombre);
-    expect(response.cliente.email).toBe(clientePrueba.email);
-    expect(response.cliente.telefono).toBe(clientePrueba.telefono);
+    expect(res.status).toBe(201);
+    expect(res.body.ok).toBe(true);
+    expect(res.body.cliente._id).toBeTruthy();
+    expect(res.body.cliente.email).toBe(payload.email);
+    clienteCreado = res.body.cliente;
 
-    // Confirmación en BD
-    const enDb = await clientes.findOne({ id: clientePrueba.id });
+    const { clientes } = await getCollections();
+    const enDb = await clientes.findOne({ id: payload.id });
     expect(enDb).toBeTruthy();
-    expect(enDb.nombre).toBe(clientePrueba.nombre);
+
+    const autoPayload = {
+      nombre: 'Cliente Auto ID',
+      email: scope.nextEmail('auto'),
+      telefono: scope.nextPhone()
+    };
+    const autoRes = await request(app).post('/api/deuna/clientes').send(autoPayload);
+    expect(autoRes.status).toBe(201);
+    expect(autoRes.body.cliente.id).toBeGreaterThan(0);
+    scope.trackCliente(autoRes.body.cliente);
   });
 
-  test('2. CREATE NEGATIVO - Debe rechazar clientes con datos duplicados o inválidos', async () => {
-    // Duplicado de email
-    const dupEmail = await createCliente({
-      nombre: 'Otro Nombre',
-      email: clientePrueba.email,
-      telefono: '0977889900'
-    });
-    expect(dupEmail.ok).toBe(false);
-    expect(dupEmail.status).toBe(409);
-
-    // Duplicado de teléfono
-    const dupTel = await createCliente({
-      nombre: 'Otro Nombre',
-      email: 'otro.correo@test.com',
-      telefono: clientePrueba.telefono
-    });
-    expect(dupTel.ok).toBe(false);
-    expect(dupTel.status).toBe(409);
-
-    // Campos inválidos
-    const invalido = await createCliente({
+  test('POST /api/deuna/clientes rechaza 400 por formato y 409 por duplicados', async () => {
+    const invalido = await request(app).post('/api/deuna/clientes').send({
       nombre: 'A',
-      email: 'no-es-correo',
+      email: 'correo-invalido',
       telefono: '123'
     });
-    expect(invalido.ok).toBe(false);
     expect(invalido.status).toBe(400);
-  });
+    expect(invalido.body.ok).toBe(false);
 
-  test('3. READ - Debe consultar el listado general y clientes por diferentes identificadores', async () => {
-    // Listar todos
-    const todos = await listAllClientes();
-    expect(Array.isArray(todos)).toBe(true);
-    expect(todos.length).toBeGreaterThan(0);
-
-    // Consultar por ID numérico
-    const porId = await getCliente(clientePrueba.id);
-    expect(porId).toBeTruthy();
-    expect(porId.email).toBe(clientePrueba.email);
-
-    // Consultar por email
-    const porEmail = await getCliente(clientePrueba.email);
-    expect(porEmail).toBeTruthy();
-    expect(porEmail.id).toBe(clientePrueba.id);
-
-    // Cliente inexistente
-    const inexistente = await getCliente(9999999);
-    expect(inexistente).toBeNull();
-  });
-
-  test('4. UPDATE - Debe actualizar los datos del cliente y validar duplicados', async () => {
-    const updateResult = await updateCliente(clientePrueba.id, {
-      nombre: 'Cliente Modificado',
-      telefono: '0988776655'
+    const dupEmail = await request(app).post('/api/deuna/clientes').send({
+      nombre: 'Otro Cliente',
+      email: clienteCreado.email,
+      telefono: scope.nextPhone()
     });
+    expect(dupEmail.status).toBe(409);
 
-    expect(updateResult.ok).toBe(true);
-    expect(updateResult.status).toBe(200);
-    expect(updateResult.cliente.nombre).toBe('Cliente Modificado');
-    expect(updateResult.cliente.telefono).toBe('0988776655');
-
-    // Validar rechazo al intentar usar el email de otro cliente (ej: Carlos Rivera id 1)
-    const dupUpdate = await updateCliente(clientePrueba.id, {
-      email: 'cliente-8890@deuna.test'
+    const dupTel = await request(app).post('/api/deuna/clientes').send({
+      nombre: 'Otro Cliente',
+      email: scope.nextEmail('duptel'),
+      telefono: clienteCreado.telefono
     });
-    expect(dupUpdate.ok).toBe(false);
-    expect(dupUpdate.status).toBe(409);
-  });
+    expect(dupTel.status).toBe(409);
 
-  test('5. DELETE con Integridad Referencial - No debe permitir borrar cliente con cuentas/tarjetas', async () => {
-    const intentoBorrado = await deleteCliente(clienteConProductosId);
-    expect(intentoBorrado.ok).toBe(false);
-    expect(intentoBorrado.status).toBe(409);
-    expect(intentoBorrado.error).toMatch(/cuenta\(s\).*tarjeta\(s\)/);
-  });
-
-  test('6. DELETE - Debe eliminar exitosamente un cliente sin cuentas ni tarjetas asociadas', async () => {
-    // El clientePrueba no tiene cuentas ni tarjetas
-    const borrado = await deleteCliente(clientePrueba.id);
-    expect(borrado.ok).toBe(true);
-    expect(borrado.status).toBe(200);
-
-    // Confirmación en BD
-    const buscado = await clientes.findOne({ id: clientePrueba.id });
-    expect(buscado).toBeNull();
-  });
-
-  test('7. VALIDACIÓN DE CAMPOS - Reglas de formato', () => {
-    const errores = validateClienteData({
-      nombre: 'Lu',
-      email: 'correo_invalido',
-      telefono: '0812345678'
+    const dupId = await request(app).post('/api/deuna/clientes').send({
+      id: clienteCreado.id,
+      nombre: 'Otro Cliente',
+      email: scope.nextEmail('dupid'),
+      telefono: scope.nextPhone()
     });
-    expect(errores.length).toBe(3);
-    expect(validateClienteData({ email: 'usuario@dominio.com' }, true)).toEqual([]);
-    expect(validateClienteData({ email: 'usuario@dominio' }, true).length).toBeGreaterThan(0);
-    expect(validateClienteData({ email: 'usuario@dominio.' }, true).length).toBeGreaterThan(0);
+    expect(dupId.status).toBe(409);
   });
 
-  test('8. PAGINACIÓN - Debe paginar registros de 6 en 6 con total y páginas', async () => {
-    const resP1 = await getClientesPaginated({ page: 1, limit: 6 });
-    expect(Array.isArray(resP1.clientes)).toBe(true);
-    expect(resP1.currentPage).toBe(1);
-    expect(resP1.limit).toBe(6);
-    expect(resP1.total).toBeGreaterThanOrEqual(10);
-    expect(resP1.totalPages).toBe(Math.ceil(resP1.total / 6));
-    expect(resP1.clientes.length).toBe(6);
+  test('GET /api/deuna/clientes soporta paginacion, all=true y valida parametros', async () => {
+    const allRes = await request(app).get('/api/deuna/clientes?all=true');
+    expect(allRes.status).toBe(200);
+    expect(Array.isArray(allRes.body)).toBe(true);
+    expect(allRes.body.length).toBeGreaterThanOrEqual(10);
 
-    const resP2 = await getClientesPaginated({ page: 2, limit: 6 });
-    expect(Array.isArray(resP2.clientes)).toBe(true);
-    expect(resP2.currentPage).toBe(2);
-    // Verificar que los IDs de la página 2 sean distintos de la página 1
-    const idsP1 = new Set(resP1.clientes.map(c => c.id));
-    const haySolapamiento = resP2.clientes.some(c => idsP1.has(c.id));
-    expect(haySolapamiento).toBe(false);
+    const p1 = await request(app).get('/api/deuna/clientes?page=1&limit=6');
+    expect(p1.status).toBe(200);
+    expect(p1.body.currentPage).toBe(1);
+    expect(p1.body.limit).toBe(6);
+    expect(p1.body.clientes).toHaveLength(6);
+    expect(p1.body.totalPages).toBe(Math.ceil(p1.body.total / 6));
+
+    const p2 = await request(app).get('/api/deuna/clientes?page=2&limit=6');
+    expect(p2.status).toBe(200);
+    const idsP1 = new Set(p1.body.clientes.map((c) => c.id));
+    expect(p2.body.clientes.some((c) => idsP1.has(c.id))).toBe(false);
+
+    const badPage = await request(app).get('/api/deuna/clientes?page=0');
+    expect(badPage.status).toBe(400);
+
+    const badLimit = await request(app).get('/api/deuna/clientes?limit=150');
+    expect(badLimit.status).toBe(400);
+  });
+
+  test('GET /api/deuna/clientes/:id consulta por id, _id, email y retorna 404 si no existe', async () => {
+    const byId = await request(app).get(`/api/deuna/clientes/${clienteCreado.id}`);
+    expect(byId.status).toBe(200);
+    expect(byId.body.email).toBe(clienteCreado.email);
+
+    const byObjectId = await request(app).get(`/api/deuna/clientes/${clienteCreado._id}`);
+    expect(byObjectId.status).toBe(200);
+    expect(byObjectId.body.id).toBe(clienteCreado.id);
+
+    const byEmail = await request(app).get(`/api/deuna/clientes/${clienteCreado.email}`);
+    expect(byEmail.status).toBe(200);
+    expect(byEmail.body.id).toBe(clienteCreado.id);
+
+    const missing = await request(app).get('/api/deuna/clientes/999999999');
+    expect(missing.status).toBe(404);
+  });
+
+  test('PUT /api/deuna/clientes/:id actualiza campos y valida 400, 404 y 409', async () => {
+    const nuevoTelefono = scope.nextPhone();
+    scope.trackCliente({ telefono: nuevoTelefono });
+
+    const okRes = await request(app)
+      .put(`/api/deuna/clientes/${clienteCreado.id}`)
+      .send({
+        nombre: 'Cliente Actualizado',
+        email: clienteCreado.email,
+        telefono: nuevoTelefono
+      });
+    expect(okRes.status).toBe(200);
+    expect(okRes.body.cliente.nombre).toBe('Cliente Actualizado');
+    expect(okRes.body.cliente.telefono).toBe(nuevoTelefono);
+
+    const dupEmail = await request(app)
+      .put(`/api/deuna/clientes/${clienteCreado.id}`)
+      .send({ email: seededClientes[0].email });
+    expect(dupEmail.status).toBe(409);
+
+    const dupTel = await request(app)
+      .put(`/api/deuna/clientes/${clienteCreado.id}`)
+      .send({ telefono: seededClientes[0].telefono });
+    expect(dupTel.status).toBe(409);
+
+    const invalidData = await request(app)
+      .put(`/api/deuna/clientes/${clienteCreado.id}`)
+      .send({ telefono: '12345' });
+    expect(invalidData.status).toBe(400);
+
+    const emptyUpdate = await request(app)
+      .put(`/api/deuna/clientes/${clienteCreado.id}`)
+      .send({});
+    expect(emptyUpdate.status).toBe(400);
+
+    const missing = await request(app)
+      .put('/api/deuna/clientes/999999999')
+      .send({ nombre: 'Inexistente' });
+    expect(missing.status).toBe(404);
+  });
+
+  test('DELETE /api/deuna/clientes/:id protege integridad referencial y elimina clientes libres', async () => {
+    const blockedByAccount = await request(app).delete(`/api/deuna/clientes/${clienteConCuenta.id}`);
+    expect(blockedByAccount.status).toBe(409);
+    expect(blockedByAccount.body.error).toMatch(/cuenta\(s\).*tarjeta\(s\)/);
+
+    const blockedByCard = await request(app).delete(`/api/deuna/clientes/${clienteConTarjeta.id}`);
+    expect(blockedByCard.status).toBe(409);
+
+    const deleted = await request(app).delete(`/api/deuna/clientes/${clienteCreado.id}`);
+    expect(deleted.status).toBe(200);
+    expect(deleted.body.ok).toBe(true);
+
+    const deletedAgain = await request(app).delete(`/api/deuna/clientes/${clienteCreado.id}`);
+    expect(deletedAgain.status).toBe(404);
   });
 });

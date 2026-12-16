@@ -27,10 +27,6 @@ export function createApp() {
 
   app.use(express.static(publicDir));
 
-  app.get('/', (_req, res) => {
-    res.sendFile(path.join(publicDir, 'index.html'));
-  });
-
   app.get('*', (_req, res) => {
     res.sendFile(path.join(publicDir, 'index.html'));
   });

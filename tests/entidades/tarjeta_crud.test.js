@@ -1,200 +1,187 @@
-import { afterAll, beforeAll, describe, test } from '@jest/globals';
-import { closeDatabase, getCollections } from '../../src/db/index.js';
-import {
-  createTarjeta,
-  deleteTarjeta,
-  getTarjeta,
-  getTarjetasPaginated,
-  listAllTarjetas,
-  updateTarjeta,
-  validateTarjetaData
-} from '../../src/services/tarjetaService.js';
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
+import request from 'supertest';
+import app from '../../src/app.js';
+import { getCollections } from '../../src/db/index.js';
+import { closeTestDatabase, createFixtureScope } from '../helpers/fixtures.js';
 
-let tarjetas;
-let clientes;
-const tarjetaFixtureNumbers = Array.from({ length: 10 }, (_, index) =>
-  `888000000000${String(index + 1).padStart(4, '0')}`
-);
+describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
+  const scope = createFixtureScope('tarjetas');
+  let titular;
+  let otroTitular;
+  let seededTarjetas;
+  let tarjetaCreada;
 
-const tarjetaPrueba = {
-  id: 7777,
-  cliente_id: 7770,
-  numero_tarjeta: '7777888899990000',
-  banco: 'Banco Pichincha',
-  fecha_expiracion: '11/30'
-};
-
-beforeAll(async () => {
-  ({ tarjetas, clientes } = await getCollections());
-  await tarjetas.deleteMany({
-    numero_tarjeta: { $in: [tarjetaPrueba.numero_tarjeta, ...tarjetaFixtureNumbers] }
+  beforeAll(async () => {
+    titular = await scope.createCliente({ nombre: 'Titular Tarjetas' });
+    otroTitular = await scope.createCliente({ nombre: 'Segundo Titular' });
+    seededTarjetas = await scope.createTarjetas(10, () => ({ cliente_id: titular.id }));
   });
-  await tarjetas.deleteMany({
-    id: { $in: [tarjetaPrueba.id, ...tarjetaFixtureNumbers.map((_, index) => 7780 + index)] }
-  });
-  await clientes.deleteOne({ id: tarjetaPrueba.cliente_id });
-  await clientes.insertOne({
-    id: tarjetaPrueba.cliente_id,
-    nombre: 'Cliente de prueba para tarjetas',
-    email: 'cliente-tarjeta@deuna.test',
-    telefono: '0999997770'
-  });
-  await tarjetas.insertMany(tarjetaFixtureNumbers.map((numero_tarjeta, index) => ({
-    id: 7780 + index,
-    cliente_id: tarjetaPrueba.cliente_id,
-    numero_tarjeta,
-    banco: 'Banco de Prueba',
-    fecha_expiracion: '12/35'
-  })));
-});
 
-afterAll(async () => {
-  await tarjetas.deleteMany({
-    numero_tarjeta: { $in: [tarjetaPrueba.numero_tarjeta, ...tarjetaFixtureNumbers] }
+  afterAll(async () => {
+    await scope.cleanup();
+    await closeTestDatabase();
   });
-  await tarjetas.deleteMany({
-    id: { $in: [tarjetaPrueba.id, ...tarjetaFixtureNumbers.map((_, index) => 7780 + index)] }
-  });
-  await clientes.deleteOne({ id: tarjetaPrueba.cliente_id });
-  await closeDatabase();
-});
 
-describe('CRUD Tarjetas - Pruebas completas sobre la entidad tarjetas y tarjetaService', () => {
-  test('1. CREATE - Debe registrar una nueva tarjeta con datos válidos', async () => {
-    const response = await createTarjeta(tarjetaPrueba);
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(201);
-    expect(response.tarjeta._id).toBeTruthy();
-    expect(response.tarjeta.banco).toBe(tarjetaPrueba.banco);
-    expect(response.tarjeta.numero_tarjeta).toBe(tarjetaPrueba.numero_tarjeta);
-    expect(response.tarjeta.fecha_expiracion).toBe(tarjetaPrueba.fecha_expiracion);
+  test('POST /api/deuna/tarjetas crea tarjeta con id explicito y auto-incremental', async () => {
+    const payload = scope.buildTarjeta({
+      cliente_id: titular.id,
+      banco: 'Banco Pichincha',
+      fecha_expiracion: '11/32'
+    });
 
-    // Confirmación directa en BD
-    const enDb = await tarjetas.findOne({ id: tarjetaPrueba.id });
+    const res = await request(app).post('/api/deuna/tarjetas').send(payload);
+    expect(res.status).toBe(201);
+    expect(res.body.ok).toBe(true);
+    expect(res.body.tarjeta._id).toBeTruthy();
+    expect(res.body.tarjeta.numero_tarjeta).toBe(payload.numero_tarjeta);
+    tarjetaCreada = res.body.tarjeta;
+
+    const { tarjetas } = await getCollections();
+    const enDb = await tarjetas.findOne({ id: payload.id });
     expect(enDb).toBeTruthy();
-    expect(enDb.numero_tarjeta).toBe(tarjetaPrueba.numero_tarjeta);
+
+    const autoCard = {
+      cliente_id: titular.id,
+      numero_tarjeta: scope.nextCardNumber(),
+      banco: 'Produbanco',
+      fecha_expiracion: '09/31'
+    };
+    const autoRes = await request(app).post('/api/deuna/tarjetas').send(autoCard);
+    expect(autoRes.status).toBe(201);
+    expect(autoRes.body.tarjeta.id).toBeGreaterThan(0);
+    scope.trackTarjeta(autoRes.body.tarjeta);
   });
 
-  test('2. CREATE NEGATIVO - Debe rechazar tarjetas duplicadas o con datos inválidos', async () => {
-    // Duplicado de número de tarjeta
-    const dupNumero = await createTarjeta({
-      id: 7778,
-      cliente_id: tarjetaPrueba.cliente_id,
-      numero_tarjeta: tarjetaPrueba.numero_tarjeta,
+  test('POST /api/deuna/tarjetas rechaza 400 por formato o cliente inexistente y 409 por duplicados', async () => {
+    const badFormat = await request(app).post('/api/deuna/tarjetas').send({
+      cliente_id: titular.id,
+      numero_tarjeta: '1234',
+      banco: 'A',
+      fecha_expiracion: '15/28'
+    });
+    expect(badFormat.status).toBe(400);
+
+    const missingClient = await request(app).post('/api/deuna/tarjetas').send({
+      cliente_id: 999999999,
+      numero_tarjeta: scope.nextCardNumber(),
+      banco: 'Banco Guayaquil',
+      fecha_expiracion: '08/30'
+    });
+    expect(missingClient.status).toBe(400);
+
+    const dupNum = await request(app).post('/api/deuna/tarjetas').send({
+      cliente_id: titular.id,
+      numero_tarjeta: tarjetaCreada.numero_tarjeta,
       banco: 'Banco Guayaquil',
       fecha_expiracion: '05/31'
     });
-    expect(dupNumero.ok).toBe(false);
-    expect(dupNumero.status).toBe(409);
+    expect(dupNum.status).toBe(409);
 
-    // Cliente inexistente
-    const clienteInexistente = await createTarjeta({
-      cliente_id: 999999,
-      numero_tarjeta: '1111222233334444',
-      banco: 'Produbanco',
-      fecha_expiracion: '08/30'
+    const dupId = await request(app).post('/api/deuna/tarjetas').send({
+      id: tarjetaCreada.id,
+      cliente_id: titular.id,
+      numero_tarjeta: scope.nextCardNumber(),
+      banco: 'Banco Guayaquil',
+      fecha_expiracion: '05/31'
     });
-    expect(clienteInexistente.ok).toBe(false);
-    expect(clienteInexistente.status).toBe(400);
-
-    // Formato inválido de tarjeta (menos de 16 dígitos)
-    const tarjetaInvalida = await createTarjeta({
-      cliente_id: 1,
-      numero_tarjeta: '1234',
-      banco: 'Produbanco',
-      fecha_expiracion: '08/30'
-    });
-    expect(tarjetaInvalida.ok).toBe(false);
-    expect(tarjetaInvalida.status).toBe(400);
+    expect(dupId.status).toBe(409);
   });
 
-  test('3. READ - Debe listar tarjetas y consultar por ID numérico o número de tarjeta', async () => {
-    const listado = await listAllTarjetas();
-    expect(Array.isArray(listado)).toBe(true);
-    const encontrada = listado.find(t => t.id === tarjetaPrueba.id);
-    expect(encontrada).toBeTruthy();
+  test('GET /api/deuna/tarjetas soporta paginacion, all=true y valida parametros', async () => {
+    const allRes = await request(app).get('/api/deuna/tarjetas?all=true');
+    expect(allRes.status).toBe(200);
+    expect(Array.isArray(allRes.body)).toBe(true);
+    expect(allRes.body.some((t) => t.id === tarjetaCreada.id)).toBe(true);
 
-    // Por id numérico
-    const porId = await getTarjeta(tarjetaPrueba.id);
-    expect(porId).toBeTruthy();
-    expect(porId.numero_tarjeta).toBe(tarjetaPrueba.numero_tarjeta);
+    const p1 = await request(app).get('/api/deuna/tarjetas?page=1&limit=6');
+    expect(p1.status).toBe(200);
+    expect(p1.body.currentPage).toBe(1);
+    expect(p1.body.tarjetas).toHaveLength(6);
+    expect(p1.body.totalPages).toBe(Math.ceil(p1.body.total / 6));
 
-    // Por número de tarjeta
-    const porNumero = await getTarjeta(tarjetaPrueba.numero_tarjeta);
-    expect(porNumero).toBeTruthy();
-    expect(porNumero.id).toBe(tarjetaPrueba.id);
+    const p2 = await request(app).get('/api/deuna/tarjetas?page=2&limit=6');
+    expect(p2.status).toBe(200);
+    const idsP1 = new Set(p1.body.tarjetas.map((t) => t.id));
+    expect(p2.body.tarjetas.some((t) => idsP1.has(t.id))).toBe(false);
+
+    const badPage = await request(app).get('/api/deuna/tarjetas?page=-1');
+    expect(badPage.status).toBe(400);
+
+    const badLimit = await request(app).get('/api/deuna/tarjetas?limit=0');
+    expect(badLimit.status).toBe(400);
   });
 
-  test('4. UPDATE - Debe actualizar los datos de la tarjeta correctamente', async () => {
-    const response = await updateTarjeta(tarjetaPrueba.id, {
-      banco: 'Banco Internacional',
-      fecha_expiracion: '12/35'
-    });
+  test('GET /api/deuna/tarjetas/:id consulta por id, _id, numero y devuelve 404', async () => {
+    const byId = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada.id}`);
+    expect(byId.status).toBe(200);
+    expect(byId.body.numero_tarjeta).toBe(tarjetaCreada.numero_tarjeta);
 
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(200);
-    expect(response.tarjeta.banco).toBe('Banco Internacional');
-    expect(response.tarjeta.fecha_expiracion).toBe('12/35');
+    const byObjectId = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada._id}`);
+    expect(byObjectId.status).toBe(200);
+    expect(byObjectId.body.id).toBe(tarjetaCreada.id);
 
-    // Confirmación en BD
-    const enDb = await tarjetas.findOne({ id: tarjetaPrueba.id });
-    expect(enDb.banco).toBe('Banco Internacional');
-    expect(enDb.fecha_expiracion).toBe('12/35');
+    const byNumero = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada.numero_tarjeta}`);
+    expect(byNumero.status).toBe(200);
+    expect(byNumero.body.id).toBe(tarjetaCreada.id);
+
+    const missing = await request(app).get('/api/deuna/tarjetas/999999999');
+    expect(missing.status).toBe(404);
   });
 
-  test('5. DELETE - Debe eliminar exitosamente la tarjeta de prueba', async () => {
-    const response = await deleteTarjeta(tarjetaPrueba.id);
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(200);
+  test('PUT /api/deuna/tarjetas/:id actualiza y valida 400, 404 y 409', async () => {
+    const nuevoNumero = scope.nextCardNumber();
+    scope.trackTarjeta({ numero_tarjeta: nuevoNumero });
 
-    // Confirmar que ya no existe
-    const enDb = await tarjetas.findOne({ id: tarjetaPrueba.id });
-    expect(enDb).toBeNull();
+    const okRes = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({
+        cliente_id: otroTitular.id,
+        numero_tarjeta: nuevoNumero,
+        banco: 'Banco Internacional',
+        fecha_expiracion: '12/35'
+      });
+    expect(okRes.status).toBe(200);
+    expect(okRes.body.tarjeta.cliente_id).toBe(otroTitular.id);
+    expect(okRes.body.tarjeta.numero_tarjeta).toBe(nuevoNumero);
+    expect(okRes.body.tarjeta.banco).toBe('Banco Internacional');
 
-    // Intentar eliminar nuevamente debe retornar 404
-    const repetido = await deleteTarjeta(tarjetaPrueba.id);
-    expect(repetido.ok).toBe(false);
-    expect(repetido.status).toBe(404);
+    const sameNum = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({ numero_tarjeta: nuevoNumero });
+    expect(sameNum.status).toBe(200);
+
+    const dupNum = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({ numero_tarjeta: seededTarjetas[0].numero_tarjeta });
+    expect(dupNum.status).toBe(409);
+
+    const badClient = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({ cliente_id: 999999999 });
+    expect(badClient.status).toBe(400);
+
+    const badExpiration = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({ fecha_expiracion: '99/99' });
+    expect(badExpiration.status).toBe(400);
+
+    const emptyUpdate = await request(app)
+      .put(`/api/deuna/tarjetas/${tarjetaCreada.id}`)
+      .send({});
+    expect(emptyUpdate.status).toBe(400);
+
+    const missing = await request(app)
+      .put('/api/deuna/tarjetas/999999999')
+      .send({ banco: 'Produbanco' });
+    expect(missing.status).toBe(404);
   });
 
-  test('6. VALIDACIÓN DE CAMPOS - Reglas de formato', () => {
-    // Banco muy corto
-    const errBanco = validateTarjetaData({
-      cliente_id: 1,
-      numero_tarjeta: '1234567890123456',
-      banco: 'B',
-      fecha_expiracion: '10/28'
-    });
-    expect(errBanco.length).toBeGreaterThan(0);
+  test('DELETE /api/deuna/tarjetas/:id elimina y devuelve 404 si ya no existe', async () => {
+    const delRes = await request(app).delete(`/api/deuna/tarjetas/${tarjetaCreada.id}`);
+    expect(delRes.status).toBe(200);
+    expect(delRes.body.ok).toBe(true);
 
-    // Formato fecha inválido
-    const errFecha = validateTarjetaData({
-      cliente_id: 1,
-      numero_tarjeta: '1234567890123456',
-      banco: 'Banco Pichincha',
-      fecha_expiracion: '13/28'
-    });
-    expect(errFecha.length).toBeGreaterThan(0);
-
-    // En una actualización solo se validan los campos enviados
-    expect(validateTarjetaData({ banco: 'Banco Pichincha' }, true)).toEqual([]);
-    expect(validateTarjetaData({ numero_tarjeta: null }, true).length).toBeGreaterThan(0);
-  });
-
-  test('7. PAGINACIÓN - Debe paginar tarjetas de 6 en 6 con total y páginas', async () => {
-    const resP1 = await getTarjetasPaginated({ page: 1, limit: 6 });
-    expect(Array.isArray(resP1.tarjetas)).toBe(true);
-    expect(resP1.currentPage).toBe(1);
-    expect(resP1.limit).toBe(6);
-    expect(resP1.total).toBeGreaterThanOrEqual(10);
-    expect(resP1.totalPages).toBe(Math.ceil(resP1.total / 6));
-    expect(resP1.tarjetas.length).toBe(6);
-
-    const resP2 = await getTarjetasPaginated({ page: 2, limit: 6 });
-    expect(Array.isArray(resP2.tarjetas)).toBe(true);
-    expect(resP2.currentPage).toBe(2);
-    const idsP1 = new Set(resP1.tarjetas.map(t => t.id));
-    const haySolapamiento = resP2.tarjetas.some(t => idsP1.has(t.id));
-    expect(haySolapamiento).toBe(false);
+    const delAgain = await request(app).delete(`/api/deuna/tarjetas/${tarjetaCreada.id}`);
+    expect(delAgain.status).toBe(404);
   });
 });

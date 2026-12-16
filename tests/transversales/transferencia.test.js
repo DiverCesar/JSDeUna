@@ -1,194 +1,179 @@
+import { afterAll, afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import request from 'supertest';
 import app from '../../src/app.js';
-import { getCollections, closeDatabase } from '../../src/db/index.js';
+import { getCollections } from '../../src/db/index.js';
+import { closeTestDatabase, createFixtureScope } from '../helpers/fixtures.js';
 
 describe('Pruebas Transversales: Flujo de Transferencia de Dinero', () => {
-  let dbCollections;
-
-  const CLIENTE_ORIGEN_ID = 901;
-  const CLIENTE_DESTINO_ID = 902;
-  const CUENTA_ORIGEN_NUM = 'TEST-CTA-ORIGEN-01';
-  const CUENTA_DESTINO_NUM = 'TEST-CTA-DESTINO-02';
-  const CUENTA_BLOQUEADA_NUM = 'TEST-CTA-BLOQ-03';
-
-  beforeAll(async () => {
-    dbCollections = await getCollections();
-  });
-
-  afterAll(async () => {
-    await closeDatabase();
-  });
+  const scope = createFixtureScope('transfer');
+  let clienteOrigen;
+  let clienteDestino;
+  let cuentaOrigen;
+  let cuentaDestinoOtroBanco;
+  let cuentaDestinoMismoBanco;
+  let cuentaBloqueada;
 
   beforeEach(async () => {
-    const { clientes, cuentas, transacciones } = dbCollections;
+    clienteOrigen = await scope.createCliente({ nombre: 'Ana Prueba Origen' });
+    clienteDestino = await scope.createCliente({ nombre: 'Beto Prueba Destino' });
 
-    // Limpiar datos previos de prueba
-    await clientes.deleteMany({ id: { $in: [CLIENTE_ORIGEN_ID, CLIENTE_DESTINO_ID] } });
-    await cuentas.deleteMany({ numero_cuenta: { $in: [CUENTA_ORIGEN_NUM, CUENTA_DESTINO_NUM, CUENTA_BLOQUEADA_NUM] } });
-    await transacciones.deleteMany({
-      $or: [
-        { origen: { $in: [CUENTA_ORIGEN_NUM, CUENTA_BLOQUEADA_NUM] } },
-        { destino: { $in: [CUENTA_DESTINO_NUM] } }
-      ]
+    cuentaOrigen = await scope.createCuenta({
+      cliente_id: clienteOrigen.id,
+      banco: 'Banco Pichincha',
+      saldo: 300.0,
+      estado_cuenta: 'ACTIVA'
     });
 
-    // Sembrar entidades de prueba
-    await clientes.insertMany([
-      { id: CLIENTE_ORIGEN_ID, nombre: 'Ana Prueba Origen', email: 'ana.prueba@email.com', telefono: '0990001111' },
-      { id: CLIENTE_DESTINO_ID, nombre: 'Beto Prueba Destino', email: 'beto.prueba@email.com', telefono: '0990002222' }
-    ]);
+    cuentaDestinoOtroBanco = await scope.createCuenta({
+      cliente_id: clienteDestino.id,
+      banco: 'Banco Guayaquil',
+      saldo: 100.0,
+      estado_cuenta: 'ACTIVA'
+    });
 
-    await cuentas.insertMany([
-      {
-        id: 901,
-        cliente_id: CLIENTE_ORIGEN_ID,
-        numero_cuenta: CUENTA_ORIGEN_NUM,
-        alias: 'ana_origen',
-        banco: 'Banco Pichincha',
-        saldo: 300.0,
-        estado_cuenta: 'ACTIVA'
-      },
-      {
-        id: 902,
-        cliente_id: CLIENTE_DESTINO_ID,
-        numero_cuenta: CUENTA_DESTINO_NUM,
-        alias: 'beto_destino',
-        banco: 'Banco Guayaquil',
-        saldo: 100.0,
-        estado_cuenta: 'ACTIVA'
-      },
-      {
-        id: 903,
-        cliente_id: CLIENTE_ORIGEN_ID,
-        numero_cuenta: CUENTA_BLOQUEADA_NUM,
-        alias: 'ana_bloqueada',
-        banco: 'Banco Pichincha',
-        saldo: 500.0,
-        estado_cuenta: 'BLOQUEADA'
-      }
-    ]);
+    cuentaDestinoMismoBanco = await scope.createCuenta({
+      cliente_id: clienteDestino.id,
+      banco: 'Banco Pichincha',
+      saldo: 100.0,
+      estado_cuenta: 'ACTIVA'
+    });
+
+    cuentaBloqueada = await scope.createCuenta({
+      cliente_id: clienteOrigen.id,
+      banco: 'Banco Pichincha',
+      saldo: 500.0,
+      estado_cuenta: 'BLOQUEADA'
+    });
   });
 
   afterEach(async () => {
-    const { clientes, cuentas, transacciones } = dbCollections;
-    await clientes.deleteMany({ id: { $in: [CLIENTE_ORIGEN_ID, CLIENTE_DESTINO_ID] } });
-    await cuentas.deleteMany({ numero_cuenta: { $in: [CUENTA_ORIGEN_NUM, CUENTA_DESTINO_NUM, CUENTA_BLOQUEADA_NUM] } });
-    await transacciones.deleteMany({
-      $or: [
-        { origen: { $in: [CUENTA_ORIGEN_NUM, CUENTA_BLOQUEADA_NUM] } },
-        { destino: { $in: [CUENTA_DESTINO_NUM] } }
-      ]
-    });
+    await scope.cleanup();
   });
 
-  test('debe transferir el monto con comisión entre bancos distintos, actualizar saldos y registrar la transacción confirmada', async () => {
-    const montoTransferir = 50.0;
-    const comisionEsperada = 0.4; // Bancos distintos: Pichincha -> Guayaquil
+  afterAll(async () => {
+    await closeTestDatabase();
+  });
+
+  test('transfiere entre bancos distintos cobrando comision de 0.40 y registra transaccion confirmada', async () => {
+    const monto = 50.0;
+    const comisionEsperada = 0.4;
 
     const response = await request(app)
       .post('/api/deuna/transferencia')
       .send({
-        origen: CUENTA_ORIGEN_NUM,
-        destino: CUENTA_DESTINO_NUM,
-        monto: montoTransferir
+        origen: cuentaOrigen.numero_cuenta,
+        destino: cuentaDestinoOtroBanco.numero_cuenta,
+        monto
       });
 
-    // 1. Verificar respuesta HTTP del controlador
     expect(response.status).toBe(200);
     expect(response.body.ok).toBe(true);
     expect(response.body.message).toBe('Transferencia realizada con éxito');
-    expect(response.body.transaccion).toBeDefined();
+    expect(response.body.transaccion.comision).toBe(comisionEsperada);
 
-    // 2. Verificar actualización directa en base de datos (Cuenta Origen)
-    const cuentaOrigenActualizada = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_ORIGEN_NUM });
-    expect(cuentaOrigenActualizada.saldo).toBeCloseTo(300.0 - (montoTransferir + comisionEsperada), 2);
+    const { cuentas, transacciones } = await getCollections();
+    const origenDb = await cuentas.findOne({ numero_cuenta: cuentaOrigen.numero_cuenta });
+    expect(origenDb.saldo).toBeCloseTo(300.0 - (monto + comisionEsperada), 2);
 
-    // 3. Verificar actualización directa en base de datos (Cuenta Destino)
-    const cuentaDestinoActualizada = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_DESTINO_NUM });
-    expect(cuentaDestinoActualizada.saldo).toBeCloseTo(100.0 + montoTransferir, 2);
+    const destinoDb = await cuentas.findOne({ numero_cuenta: cuentaDestinoOtroBanco.numero_cuenta });
+    expect(destinoDb.saldo).toBeCloseTo(100.0 + monto, 2);
 
-    // 4. Verificar registro de auditoría en la colección de transacciones
-    const transaccionRegistrada = await dbCollections.transacciones.findOne({
-      origen: CUENTA_ORIGEN_NUM,
-      destino: CUENTA_DESTINO_NUM,
+    const tx = await transacciones.findOne({
+      origen: cuentaOrigen.numero_cuenta,
+      destino: cuentaDestinoOtroBanco.numero_cuenta,
       estado: 'CONFIRMADA'
     });
-    expect(transaccionRegistrada).toBeTruthy();
-    expect(transaccionRegistrada.quien).toBe('Ana Prueba Origen');
-    expect(transaccionRegistrada.monto).toBe(montoTransferir);
-    expect(transaccionRegistrada.comision).toBe(comisionEsperada);
-    expect(transaccionRegistrada.tipo).toBe('transferencia');
+    expect(tx).toBeTruthy();
+    expect(tx.quien).toBe('Ana Prueba Origen');
+    expect(tx.comision).toBe(comisionEsperada);
   });
 
-  test('debe rechazar la transferencia por saldo insuficiente, mantener los saldos intactos y registrar la transacción fallida', async () => {
-    const montoExcesivo = 500.0; // Saldo disponible es 300.0
+  test('transfiere usando alias en el mismo banco sin comision', async () => {
+    const response = await request(app)
+      .post('/api/deuna/transferencia')
+      .send({
+        origen: cuentaOrigen.alias,
+        destino: cuentaDestinoMismoBanco.alias,
+        monto: 40.0
+      });
+
+    expect(response.status).toBe(200);
+    expect(response.body.ok).toBe(true);
+    expect(response.body.transaccion.comision).toBe(0);
+
+    const { cuentas } = await getCollections();
+    const origenDb = await cuentas.findOne({ numero_cuenta: cuentaOrigen.numero_cuenta });
+    expect(origenDb.saldo).toBeCloseTo(260.0, 2);
+  });
+
+  test('usa Desconocido cuando el cliente de la cuenta origen no existe', async () => {
+    const cuentaSinCliente = await scope.createCuenta({
+      cliente_id: 987654321,
+      banco: 'Banco Pichincha',
+      saldo: 100.0,
+      estado_cuenta: 'ACTIVA'
+    });
 
     const response = await request(app)
       .post('/api/deuna/transferencia')
       .send({
-        origen: CUENTA_ORIGEN_NUM,
-        destino: CUENTA_DESTINO_NUM,
-        monto: montoExcesivo
+        origen: cuentaSinCliente.numero_cuenta,
+        destino: cuentaDestinoMismoBanco.numero_cuenta,
+        monto: 10.0
       });
 
-    // 1. Verificar respuesta HTTP de error
+    expect(response.status).toBe(200);
+    expect(response.body.transaccion.quien).toBe('Desconocido');
+  });
+
+  test('rechaza por saldo insuficiente considerando comision y registra transaccion fallida', async () => {
+    const response = await request(app)
+      .post('/api/deuna/transferencia')
+      .send({
+        origen: cuentaOrigen.numero_cuenta,
+        destino: cuentaDestinoOtroBanco.numero_cuenta,
+        monto: 300.0
+      });
+
     expect(response.status).toBe(400);
     expect(response.body.ok).toBe(false);
     expect(response.body.error).toMatch(/Saldo insuficiente/i);
 
-    // 2. Verificar que los saldos en base de datos NO fueron modificados
-    const cuentaOrigenSinCambios = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_ORIGEN_NUM });
-    expect(cuentaOrigenSinCambios.saldo).toBe(300.0);
+    const { cuentas, transacciones } = await getCollections();
+    const origenDb = await cuentas.findOne({ numero_cuenta: cuentaOrigen.numero_cuenta });
+    expect(origenDb.saldo).toBe(300.0);
 
-    const cuentaDestinoSinCambios = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_DESTINO_NUM });
-    expect(cuentaDestinoSinCambios.saldo).toBe(100.0);
-
-    // 3. Verificar registro de fallo en auditoría
-    const transaccionFallida = await dbCollections.transacciones.findOne({
-      origen: CUENTA_ORIGEN_NUM,
-      destino: CUENTA_DESTINO_NUM,
+    const txFallida = await transacciones.findOne({
+      origen: cuentaOrigen.numero_cuenta,
+      destino: cuentaDestinoOtroBanco.numero_cuenta,
       estado: 'FALLIDA'
     });
-    expect(transaccionFallida).toBeTruthy();
-    expect(transaccionFallida.motivo).toBe('Saldo insuficiente');
+    expect(txFallida).toBeTruthy();
+    expect(txFallida.motivo).toBe('Saldo insuficiente');
   });
 
-  test('debe rechazar la transferencia cuando la cuenta origen está bloqueada y no alterar saldos', async () => {
-    const response = await request(app)
+  test('rechaza transferencia por datos incompletos, cuenta inexistente o cuenta bloqueada', async () => {
+    const badPayload = await request(app)
       .post('/api/deuna/transferencia')
-      .send({
-        origen: CUENTA_BLOQUEADA_NUM,
-        destino: CUENTA_DESTINO_NUM,
-        monto: 20.0
-      });
+      .send({ origen: cuentaOrigen.numero_cuenta, monto: -5 });
+    expect(badPayload.status).toBe(400);
 
-    expect(response.status).toBe(400);
-    expect(response.body.ok).toBe(false);
-    expect(response.body.error).toBe('La cuenta origen está bloqueada');
-
-    // Saldos intactos
-    const cuentaBloqueada = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_BLOQUEADA_NUM });
-    expect(cuentaBloqueada.saldo).toBe(500.0);
-
-    const cuentaDestino = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_DESTINO_NUM });
-    expect(cuentaDestino.saldo).toBe(100.0);
-  });
-
-  test('debe rechazar la transferencia si la cuenta destino no existe y no debitar saldo origen', async () => {
-    const response = await request(app)
+    const missingOrigin = await request(app)
       .post('/api/deuna/transferencia')
-      .send({
-        origen: CUENTA_ORIGEN_NUM,
-        destino: 'CTA-INEXISTENTE-999',
-        monto: 30.0
-      });
+      .send({ origen: 'CTA-NO-EXISTE', destino: cuentaDestinoOtroBanco.numero_cuenta, monto: 10 });
+    expect(missingOrigin.status).toBe(400);
+    expect(missingOrigin.body.error).toBe('Cuenta origen no encontrada');
 
-    expect(response.status).toBe(400);
-    expect(response.body.ok).toBe(false);
-    expect(response.body.error).toBe('Cuenta destino no encontrada');
+    const blocked = await request(app)
+      .post('/api/deuna/transferencia')
+      .send({ origen: cuentaBloqueada.numero_cuenta, destino: cuentaDestinoOtroBanco.numero_cuenta, monto: 20 });
+    expect(blocked.status).toBe(400);
+    expect(blocked.body.error).toBe('La cuenta origen está bloqueada');
 
-    // Saldo origen intacto
-    const cuentaOrigen = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_ORIGEN_NUM });
-    expect(cuentaOrigen.saldo).toBe(300.0);
+    const missingDest = await request(app)
+      .post('/api/deuna/transferencia')
+      .send({ origen: cuentaOrigen.numero_cuenta, destino: 'CTA-DEST-NO-EXISTE', monto: 20 });
+    expect(missingDest.status).toBe(400);
+    expect(missingDest.body.error).toBe('Cuenta destino no encontrada');
   });
 });

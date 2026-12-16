@@ -1,82 +1,142 @@
-import { afterAll, beforeAll, describe, test } from '@jest/globals';
-import { closeDatabase, getCollections } from '../../src/db/index.js';
-import {
-  createTransaccion,
-  deleteTransaccion,
-  getTransaccion,
-  listAllTransacciones,
-  updateTransaccion
-} from '../../src/services/transaccionService.js';
+import { afterAll, describe, expect, test } from '@jest/globals';
+import request from 'supertest';
+import app from '../../src/app.js';
+import { getCollections } from '../../src/db/index.js';
+import { closeTestDatabase, createFixtureScope } from '../helpers/fixtures.js';
 
-let transacciones;
-const id = Date.now();
+describe('CRUD Transacciones - Rutas y servicio de transacciones', () => {
+  const scope = createFixtureScope('tx');
+  let txCreada;
 
-const payload = {
-  id,
-  quien: 'Prueba CRUD',
-  origen: 'origen-prueba',
-  destino: 'destino-prueba',
-  monto: 25,
-  comision: 0.4,
-  tipo: 'transferencia',
-  estado: 'CONFIRMADA'
-};
-
-beforeAll(async () => {
-  ({ transacciones } = await getCollections());
-  await transacciones.deleteOne({ id });
-});
-
-afterAll(async () => {
-  await transacciones.deleteOne({ id });
-  await closeDatabase();
-});
-
-describe('CRUD Transacciones - Pruebas sobre la entidad transacciones', () => {
-  test('CREATE - registra una transacción y rechaza datos inválidos', async () => {
-    const response = await createTransaccion(payload);
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(201);
-    expect(response.transaccion._id).toBeTruthy();
-    expect(response.transaccion.id).toBe(id);
-
-    const incompleta = await createTransaccion({ quien: 'Prueba' });
-    expect(incompleta.status).toBe(400);
-    const montoInvalido = await createTransaccion({ ...payload, id: id + 1, monto: 0 });
-    expect(montoInvalido.status).toBe(400);
+  afterAll(async () => {
+    await scope.cleanup();
+    await closeTestDatabase();
   });
 
-  test('READ - lista y consulta por ID numérico o _id', async () => {
-    const list = await listAllTransacciones();
-    expect(list.some((transaccion) => transaccion.id === id)).toBe(true);
+  test('POST /api/deuna/transacciones crea con id explicito, auto-id y valida 400 y 409', async () => {
+    const payload = scope.buildTransaccion({
+      quien: 'Prueba CRUD HTTP',
+      monto: 25,
+      comision: 0.4,
+      tipo: 'transferencia',
+      estado: 'CONFIRMADA',
+      motivo: 'Registro de prueba'
+    });
 
-    const byId = await getTransaccion(id);
-    expect(byId.origen).toBe(payload.origen);
+    const res = await request(app).post('/api/deuna/transacciones').send(payload);
+    expect(res.status).toBe(201);
+    expect(res.body.ok).toBe(true);
+    expect(res.body.transaccion._id).toBeTruthy();
+    expect(res.body.transaccion.motivo).toBe('Registro de prueba');
+    txCreada = res.body.transaccion;
 
-    const byObjectId = await getTransaccion(byId._id);
-    expect(byObjectId.id).toBe(id);
-    expect(await getTransaccion(99999999)).toBeNull();
+    const autoRes = await request(app).post('/api/deuna/transacciones').send({
+      quien: 'Auto ID',
+      origen: scope.nextAccountNumber(),
+      destino: scope.nextAccountNumber(),
+      monto: 12.5,
+      tipo: 'recarga'
+    });
+    expect(autoRes.status).toBe(201);
+    expect(autoRes.body.transaccion.id).toBeGreaterThan(0);
+    scope.trackTransaccion(autoRes.body.transaccion);
+
+    const missingFields = await request(app).post('/api/deuna/transacciones').send({
+      quien: 'Incompleta'
+    });
+    expect(missingFields.status).toBe(400);
+
+    const badAmount = await request(app).post('/api/deuna/transacciones').send({
+      ...payload,
+      id: scope.nextId(),
+      monto: 0
+    });
+    expect(badAmount.status).toBe(400);
+
+    const badCommission = await request(app).post('/api/deuna/transacciones').send({
+      ...payload,
+      id: scope.nextId(),
+      comision: -1
+    });
+    expect(badCommission.status).toBe(400);
+
+    const dupId = await request(app).post('/api/deuna/transacciones').send(payload);
+    expect(dupId.status).toBe(409);
+
+    const nonNumericId = await request(app).post('/api/deuna/transacciones').send({
+      ...payload,
+      id: 'abc'
+    });
+    expect(nonNumericId.status).toBe(409);
   });
 
-  test('UPDATE - modifica campos y rechaza valores numéricos inválidos', async () => {
-    const response = await updateTransaccion(id, { monto: 30, estado: 'FALLIDA' });
-    expect(response.ok).toBe(true);
-    expect(response.transaccion.monto).toBe(30);
-    expect(response.transaccion.estado).toBe('FALLIDA');
+  test('GET /api/deuna/transacciones lista y consulta por id, _id y devuelve 404', async () => {
+    const listRes = await request(app).get('/api/deuna/transacciones');
+    expect(listRes.status).toBe(200);
+    expect(Array.isArray(listRes.body)).toBe(true);
+    expect(listRes.body.some((t) => t.id === txCreada.id)).toBe(true);
 
-    const invalid = await updateTransaccion(id, { monto: 'no-numérico' });
-    expect(invalid.status).toBe(400);
-    const empty = await updateTransaccion(id, {});
-    expect(empty.status).toBe(400);
+    const byId = await request(app).get(`/api/deuna/transacciones/${txCreada.id}`);
+    expect(byId.status).toBe(200);
+    expect(byId.body.origen).toBe(txCreada.origen);
+
+    const byObjectId = await request(app).get(`/api/deuna/transacciones/${txCreada._id}`);
+    expect(byObjectId.status).toBe(200);
+    expect(byObjectId.body.id).toBe(txCreada.id);
+
+    const missing = await request(app).get('/api/deuna/transacciones/999999999');
+    expect(missing.status).toBe(404);
+
+    const invalid = await request(app).get('/api/deuna/transacciones/identificador-invalido');
+    expect(invalid.status).toBe(404);
   });
 
-  test('DELETE - elimina por ID y devuelve 404 si ya no existe', async () => {
-    const response = await deleteTransaccion(id);
-    expect(response.ok).toBe(true);
-    expect(response.status).toBe(200);
-    expect(await transacciones.findOne({ id })).toBeNull();
+  test('PUT /api/deuna/transacciones/:id modifica campos y valida 400 y 404', async () => {
+    const updated = await request(app)
+      .put(`/api/deuna/transacciones/${txCreada.id}`)
+      .send({ monto: 30, comision: 0, estado: 'FALLIDA', motivo: 'Ajuste' });
+    expect(updated.status).toBe(200);
+    expect(updated.body.transaccion.monto).toBe(30);
+    expect(updated.body.transaccion.estado).toBe('FALLIDA');
 
-    const missing = await deleteTransaccion(id);
+    const badMonto = await request(app)
+      .put(`/api/deuna/transacciones/${txCreada.id}`)
+      .send({ monto: 'no-numerico' });
+    expect(badMonto.status).toBe(400);
+
+    const badComision = await request(app)
+      .put(`/api/deuna/transacciones/${txCreada.id}`)
+      .send({ comision: -0.5 });
+    expect(badComision.status).toBe(400);
+
+    const emptyBody = await request(app)
+      .put(`/api/deuna/transacciones/${txCreada.id}`)
+      .send({});
+    expect(emptyBody.status).toBe(400);
+
+    const badParam = await request(app)
+      .put('/api/deuna/transacciones/id-invalido')
+      .send({ estado: 'CONFIRMADA' });
+    expect(badParam.status).toBe(400);
+
+    const missing = await request(app)
+      .put('/api/deuna/transacciones/999999999')
+      .send({ estado: 'CONFIRMADA' });
+    expect(missing.status).toBe(404);
+  });
+
+  test('DELETE /api/deuna/transacciones/:id elimina y valida 400 y 404', async () => {
+    const badParam = await request(app).delete('/api/deuna/transacciones/id-invalido');
+    expect(badParam.status).toBe(400);
+
+    const deleted = await request(app).delete(`/api/deuna/transacciones/${txCreada.id}`);
+    expect(deleted.status).toBe(200);
+    expect(deleted.body.ok).toBe(true);
+
+    const { transacciones } = await getCollections();
+    expect(await transacciones.findOne({ id: txCreada.id })).toBeNull();
+
+    const missing = await request(app).delete(`/api/deuna/transacciones/${txCreada.id}`);
     expect(missing.status).toBe(404);
   });
 });

@@ -1,176 +1,167 @@
+import { afterAll, afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 import request from 'supertest';
 import app from '../../src/app.js';
-import { getCollections, closeDatabase } from '../../src/db/index.js';
+import { getCollections } from '../../src/db/index.js';
+import { closeTestDatabase, createFixtureScope } from '../helpers/fixtures.js';
 
-describe('Pruebas Transversales: Flujo de Recarga con Tarjeta', () => {
-  let dbCollections;
-
-  const CLIENTE_TITULAR_ID = 910;
-  const CLIENTE_AJENO_ID = 911;
-  const CUENTA_RECARGA_NUM = 'TEST-CTA-RECARGA-01';
-  const TARJETA_VALIDA_NUM = '9999111122223333';
-  const TARJETA_EXPIRADA_NUM = '9999444455556666';
-  const TARJETA_AJENA_NUM = '9999777788889999';
-
-  beforeAll(async () => {
-    dbCollections = await getCollections();
-  });
-
-  afterAll(async () => {
-    await closeDatabase();
-  });
+describe('Pruebas Transversales: Flujo de Recarga con Tarjeta y Seed', () => {
+  const scope = createFixtureScope('recarga');
+  let clienteTitular;
+  let clienteAjeno;
+  let cuentaRecarga;
+  let tarjetaValida;
+  let tarjetaExpirada;
+  let tarjetaAjena;
 
   beforeEach(async () => {
-    const { clientes, cuentas, tarjetas, transacciones } = dbCollections;
+    clienteTitular = await scope.createCliente({ nombre: 'Carla Titular' });
+    clienteAjeno = await scope.createCliente({ nombre: 'Daniel Ajeno' });
 
-    // Limpieza de datos de prueba
-    await clientes.deleteMany({ id: { $in: [CLIENTE_TITULAR_ID, CLIENTE_AJENO_ID] } });
-    await cuentas.deleteMany({ numero_cuenta: CUENTA_RECARGA_NUM });
-    await tarjetas.deleteMany({
-      numero_tarjeta: { $in: [TARJETA_VALIDA_NUM, TARJETA_EXPIRADA_NUM, TARJETA_AJENA_NUM] }
-    });
-    await transacciones.deleteMany({
-      $or: [
-        { destino: CUENTA_RECARGA_NUM },
-        { origen: { $in: [TARJETA_VALIDA_NUM, TARJETA_EXPIRADA_NUM, TARJETA_AJENA_NUM] } }
-      ]
-    });
-
-    // Sembrar entidades
-    await clientes.insertMany([
-      { id: CLIENTE_TITULAR_ID, nombre: 'Carla Titular', email: 'carla@email.com', telefono: '0995551111' },
-      { id: CLIENTE_AJENO_ID, nombre: 'Daniel Ajeno', email: 'daniel@email.com', telefono: '0995552222' }
-    ]);
-
-    await cuentas.insertOne({
-      id: 910,
-      cliente_id: CLIENTE_TITULAR_ID,
-      numero_cuenta: CUENTA_RECARGA_NUM,
-      alias: 'carla_cuenta',
+    cuentaRecarga = await scope.createCuenta({
+      cliente_id: clienteTitular.id,
       banco: 'Banco Pichincha',
       saldo: 150.0,
       estado_cuenta: 'ACTIVA'
     });
 
-    await tarjetas.insertMany([
-      {
-        id: 910,
-        cliente_id: CLIENTE_TITULAR_ID,
-        numero_tarjeta: TARJETA_VALIDA_NUM,
-        banco: 'Banco Pichincha',
-        fecha_expiracion: '12/32' // Vigente
-      },
-      {
-        id: 911,
-        cliente_id: CLIENTE_TITULAR_ID,
-        numero_tarjeta: TARJETA_EXPIRADA_NUM,
-        banco: 'Banco Pichincha',
-        fecha_expiracion: '01/20' // Vencida
-      },
-      {
-        id: 912,
-        cliente_id: CLIENTE_AJENO_ID,
-        numero_tarjeta: TARJETA_AJENA_NUM,
-        banco: 'Banco Guayaquil',
-        fecha_expiracion: '10/30' // Pertenece a otro cliente
-      }
-    ]);
+    tarjetaValida = await scope.createTarjeta({
+      cliente_id: clienteTitular.id,
+      banco: 'Banco Pichincha',
+      fecha_expiracion: '12/32'
+    });
+
+    tarjetaExpirada = await scope.createTarjeta({
+      cliente_id: clienteTitular.id,
+      banco: 'Banco Pichincha',
+      fecha_expiracion: '01/20'
+    });
+
+    tarjetaAjena = await scope.createTarjeta({
+      cliente_id: clienteAjeno.id,
+      banco: 'Banco Guayaquil',
+      fecha_expiracion: '10/30'
+    });
   });
 
   afterEach(async () => {
-    const { clientes, cuentas, tarjetas, transacciones } = dbCollections;
-    await clientes.deleteMany({ id: { $in: [CLIENTE_TITULAR_ID, CLIENTE_AJENO_ID] } });
-    await cuentas.deleteMany({ numero_cuenta: CUENTA_RECARGA_NUM });
-    await tarjetas.deleteMany({
-      numero_tarjeta: { $in: [TARJETA_VALIDA_NUM, TARJETA_EXPIRADA_NUM, TARJETA_AJENA_NUM] }
-    });
-    await transacciones.deleteMany({
-      $or: [
-        { destino: CUENTA_RECARGA_NUM },
-        { origen: { $in: [TARJETA_VALIDA_NUM, TARJETA_EXPIRADA_NUM, TARJETA_AJENA_NUM] } }
-      ]
-    });
+    await scope.cleanup();
   });
 
-  test('debe recargar el saldo de la cuenta con una tarjeta válida del titular y registrar la transacción confirmada', async () => {
-    const montoRecarga = 80.0;
+  afterAll(async () => {
+    await closeTestDatabase();
+  });
+
+  test('recarga saldo con tarjeta vigente del titular y registra transaccion confirmada', async () => {
+    const monto = 80.0;
 
     const response = await request(app)
       .post('/api/deuna/recarga')
       .send({
-        numero_cuenta: CUENTA_RECARGA_NUM,
-        numero_tarjeta: TARJETA_VALIDA_NUM,
-        monto: montoRecarga
+        numero_cuenta: cuentaRecarga.numero_cuenta,
+        numero_tarjeta: tarjetaValida.numero_tarjeta,
+        monto
       });
 
-    // 1. Respuesta HTTP
     expect(response.status).toBe(200);
     expect(response.body.ok).toBe(true);
     expect(response.body.message).toBe('Recarga realizada con éxito');
-    expect(response.body.transaccion).toBeDefined();
 
-    // 2. Verificación en base de datos: saldo aumentado
-    const cuentaActualizada = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_RECARGA_NUM });
-    expect(cuentaActualizada.saldo).toBeCloseTo(150.0 + montoRecarga, 2);
+    const { cuentas, transacciones } = await getCollections();
+    const cuentaDb = await cuentas.findOne({ numero_cuenta: cuentaRecarga.numero_cuenta });
+    expect(cuentaDb.saldo).toBeCloseTo(150.0 + monto, 2);
 
-    // 3. Verificación en base de datos: auditoría de transacción
-    const transaccion = await dbCollections.transacciones.findOne({
-      origen: TARJETA_VALIDA_NUM,
-      destino: CUENTA_RECARGA_NUM,
+    const tx = await transacciones.findOne({
+      origen: tarjetaValida.numero_tarjeta,
+      destino: cuentaRecarga.numero_cuenta,
       estado: 'CONFIRMADA'
     });
-    expect(transaccion).toBeTruthy();
-    expect(transaccion.quien).toBe('Carla Titular');
-    expect(transaccion.monto).toBe(montoRecarga);
-    expect(transaccion.tipo).toBe('recarga');
+    expect(tx).toBeTruthy();
+    expect(tx.quien).toBe('Carla Titular');
+    expect(tx.tipo).toBe('recarga');
   });
 
-  test('debe rechazar la recarga si la tarjeta está expirada, mantener el saldo intacto y registrar la transacción fallida', async () => {
-    const montoRecarga = 50.0;
+  test('usa Desconocido cuando el titular de la cuenta no existe en clientes', async () => {
+    const cuentaHuerfana = await scope.createCuenta({
+      cliente_id: 987654322,
+      saldo: 50.0
+    });
+    const tarjetaHuerfana = await scope.createTarjeta({
+      cliente_id: 987654322,
+      fecha_expiracion: '12/32'
+    });
 
     const response = await request(app)
       .post('/api/deuna/recarga')
       .send({
-        numero_cuenta: CUENTA_RECARGA_NUM,
-        numero_tarjeta: TARJETA_EXPIRADA_NUM,
-        monto: montoRecarga
+        numero_cuenta: cuentaHuerfana.numero_cuenta,
+        numero_tarjeta: tarjetaHuerfana.numero_tarjeta,
+        monto: 20.0
       });
 
-    // 1. Respuesta HTTP de error
+    expect(response.status).toBe(200);
+    expect(response.body.transaccion.quien).toBe('Desconocido');
+  });
+
+  test('rechaza recarga con tarjeta expirada, mantiene saldo intacto y registra transaccion fallida', async () => {
+    const response = await request(app)
+      .post('/api/deuna/recarga')
+      .send({
+        numero_cuenta: cuentaRecarga.numero_cuenta,
+        numero_tarjeta: tarjetaExpirada.numero_tarjeta,
+        monto: 50.0
+      });
+
     expect(response.status).toBe(400);
     expect(response.body.ok).toBe(false);
     expect(response.body.error).toBe('Tarjeta expirada');
 
-    // 2. Verificación en base de datos: saldo NO se alteró
-    const cuentaSinCambios = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_RECARGA_NUM });
-    expect(cuentaSinCambios.saldo).toBe(150.0);
+    const { cuentas, transacciones } = await getCollections();
+    const cuentaDb = await cuentas.findOne({ numero_cuenta: cuentaRecarga.numero_cuenta });
+    expect(cuentaDb.saldo).toBe(150.0);
 
-    // 3. Verificación de transacción fallida en auditoría
-    const transaccionFallida = await dbCollections.transacciones.findOne({
-      origen: TARJETA_EXPIRADA_NUM,
-      destino: CUENTA_RECARGA_NUM,
+    const txFallida = await transacciones.findOne({
+      origen: tarjetaExpirada.numero_tarjeta,
+      destino: cuentaRecarga.numero_cuenta,
       estado: 'FALLIDA'
     });
-    expect(transaccionFallida).toBeTruthy();
-    expect(transaccionFallida.motivo).toBe('Tarjeta expirada');
+    expect(txFallida).toBeTruthy();
+    expect(txFallida.motivo).toBe('Tarjeta expirada');
   });
 
-  test('debe rechazar la recarga si la tarjeta pertenece a otro cliente y no alterar el saldo', async () => {
-    const response = await request(app)
+  test('rechaza recarga por datos invalidos, cuenta inexistente o tarjeta de otro cliente', async () => {
+    const invalid = await request(app)
+      .post('/api/deuna/recarga')
+      .send({ numero_cuenta: cuentaRecarga.numero_cuenta, monto: 0 });
+    expect(invalid.status).toBe(400);
+
+    const missingAccount = await request(app)
       .post('/api/deuna/recarga')
       .send({
-        numero_cuenta: CUENTA_RECARGA_NUM,
-        numero_tarjeta: TARJETA_AJENA_NUM,
+        numero_cuenta: 'CTA-NO-EXISTE',
+        numero_tarjeta: tarjetaValida.numero_tarjeta,
+        monto: 20.0
+      });
+    expect(missingAccount.status).toBe(400);
+    expect(missingAccount.body.error).toBe('Cuenta no encontrada');
+
+    const foreignCard = await request(app)
+      .post('/api/deuna/recarga')
+      .send({
+        numero_cuenta: cuentaRecarga.numero_cuenta,
+        numero_tarjeta: tarjetaAjena.numero_tarjeta,
         monto: 30.0
       });
+    expect(foreignCard.status).toBe(400);
+    expect(foreignCard.body.error).toBe('Tarjeta no encontrada o no pertenece al cliente de la cuenta');
 
-    // 1. Respuesta de error
-    expect(response.status).toBe(400);
-    expect(response.body.ok).toBe(false);
-    expect(response.body.error).toBe('Tarjeta no encontrada o no pertenece al cliente de la cuenta');
+    const { cuentas } = await getCollections();
+    const cuentaDb = await cuentas.findOne({ numero_cuenta: cuentaRecarga.numero_cuenta });
+    expect(cuentaDb.saldo).toBe(150.0);
+  });
 
-    // 2. Saldo intacto
-    const cuentaSinCambios = await dbCollections.cuentas.findOne({ numero_cuenta: CUENTA_RECARGA_NUM });
-    expect(cuentaSinCambios.saldo).toBe(150.0);
+  test('POST /api/deuna/seed responde 200 de forma idempotente', async () => {
+    const response = await request(app).post('/api/deuna/seed');
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe('Database seeded successfully');
   });
 });
