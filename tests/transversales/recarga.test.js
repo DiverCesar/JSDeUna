@@ -1,5 +1,5 @@
 import request from 'supertest';
-import app from '../../server.js';
+import app from '../../src/app.js';
 import { getCollections, closeDatabase } from '../../src/db/index.js';
 
 describe('Pruebas Transversales: Flujo de Recarga con Tarjeta', () => {

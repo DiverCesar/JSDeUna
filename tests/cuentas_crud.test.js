@@ -1,5 +1,5 @@
 import request from 'supertest';
-import app from '../server.js'; // O la instancia de tu app Express
+import app from '../src/app.js';
 import { closeDatabase, getCollections } from '../src/db/index.js';
 
 describe('CRUD Cuentas - Pruebas completas sobre la entidad Cuentas', () => {
