@@ -211,20 +211,20 @@ export function renderAccountSelectOptions(selectEl, cuentas, selectedValue = ''
 
 export function renderCardSelectOptions(selectEl, tarjetas, selectedValue = '') {
   if (!selectEl) return;
-  const current = selectedValue || selectEl.value;
+  const current = selectedValue ? String(selectedValue) : selectEl.value;
   const options = [
     '<option value="" disabled>Seleccione una tarjeta</option>',
     ...tarjetas.map((t) => {
       const label = `${t.banco} · ${maskCardNumber(t.numero_tarjeta)} (${t.fecha_expiracion})`;
-      return `<option value="${escapeHtml(t.numero_tarjeta)}">${escapeHtml(label)}</option>`;
+      return `<option value="${escapeHtml(t.id)}">${escapeHtml(label)}</option>`;
     })
   ];
   selectEl.innerHTML = options.join('');
 
-  if (current && tarjetas.some((t) => t.numero_tarjeta === current)) {
+  if (current && tarjetas.some((t) => String(t.id) === current)) {
     selectEl.value = current;
   } else if (tarjetas.length > 0) {
-    selectEl.value = tarjetas[0].numero_tarjeta;
+    selectEl.value = String(tarjetas[0].id);
   } else {
     selectEl.value = '';
   }
@@ -393,12 +393,17 @@ export function renderTransaccionesTable(tbody, transacciones) {
   }).join('');
 }
 
-export function updateCardValidationUI(numeroInput, numeroFeedback, expInput, expFeedback) {
+export function updateCardValidationUI(numeroInput, numeroFeedback, expInput, expFeedback, isEdit = false) {
   const numValue = numeroInput.value.trim();
   const expValue = expInput.value.trim();
 
   let numValid = true;
-  if (!numValue) {
+  if (!numValue && isEdit) {
+    numeroInput.classList.remove('input-valid', 'input-invalid');
+    numeroFeedback.textContent = 'Dejar vacío para conservar el número actual (enmascarado por seguridad).';
+    numeroFeedback.className = 'text-xs text-slate-500 mt-1';
+    numValid = true;
+  } else if (!numValue) {
     numeroInput.classList.remove('input-valid', 'input-invalid');
     numeroFeedback.textContent = 'Debe contener exactamente 16 dígitos numéricos.';
     numeroFeedback.className = 'text-xs text-slate-500 mt-1';

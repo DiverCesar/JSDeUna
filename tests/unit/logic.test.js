@@ -3,8 +3,10 @@ import { ObjectId } from 'mongodb';
 import {
   calculateCommission,
   isCardExpired,
+  maskCardNumber,
   parsePaginationParams,
-  serializeDocument
+  serializeDocument,
+  serializeTarjeta
 } from '../../src/lib/logic.js';
 import { buildClienteQuery, validateClienteData } from '../../src/services/clienteService.js';
 import { buildTarjetaQuery, validateTarjetaData } from '../../src/services/tarjetaService.js';
@@ -61,6 +63,24 @@ describe('logic helpers', () => {
     test('returns clone when _id is absent', () => {
       const serialized = serializeDocument({ id: 10, alias: 'test' });
       expect(serialized).toEqual({ id: 10, alias: 'test' });
+    });
+  });
+
+  describe('maskCardNumber and serializeTarjeta', () => {
+    test('masks card numbers leaving only the last 4 digits', () => {
+      expect(maskCardNumber('4111222233334444')).toBe('**** **** **** 4444');
+      expect(maskCardNumber('4111 2222 3333 4444')).toBe('**** **** **** 4444');
+      expect(maskCardNumber('')).toBe('**** **** **** ****');
+      expect(maskCardNumber(null)).toBe('**** **** **** ****');
+    });
+
+    test('serializeTarjeta masks numero_tarjeta without mutating original and handles falsy/absent card', () => {
+      expect(serializeTarjeta(null)).toBeNull();
+      const raw = { _id: new ObjectId(), id: 1, numero_tarjeta: '4222333344445555', banco: 'Produbanco' };
+      const serialized = serializeTarjeta(raw);
+      expect(serialized.numero_tarjeta).toBe('**** **** **** 5555');
+      expect(raw.numero_tarjeta).toBe('4222333344445555');
+      expect(serializeTarjeta({ id: 2, banco: 'Produbanco' })).toEqual({ id: 2, banco: 'Produbanco' });
     });
   });
 

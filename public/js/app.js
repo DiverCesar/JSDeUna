@@ -255,19 +255,24 @@ function openTarjetaModal(tarjeta = null) {
     title.textContent = `Editar Tarjeta #${tarjeta.id}`;
     submitBtn.textContent = 'Guardar Cambios';
     document.getElementById('tarjeta-banco').value = tarjeta.banco || '';
-    numInput.value = tarjeta.numero_tarjeta || '';
+    numInput.value = '';
+    numInput.required = false;
+    numInput.placeholder = `${tarjeta.numero_tarjeta || '**** **** **** ****'} (opcional)`;
     expInput.value = tarjeta.fecha_expiracion || '';
   } else {
     state.editingTarjetaId = null;
     title.textContent = 'Nueva Tarjeta';
     submitBtn.textContent = 'Registrar Tarjeta';
+    numInput.required = true;
+    numInput.placeholder = '4111222233334444';
   }
 
   updateCardValidationUI(
     numInput,
     document.getElementById('tarjeta-numero-feedback'),
     expInput,
-    document.getElementById('tarjeta-expiracion-feedback')
+    document.getElementById('tarjeta-expiracion-feedback'),
+    Boolean(tarjeta)
   );
   openModal('modal-tarjeta');
 }
@@ -354,14 +359,14 @@ function bindEvents() {
     event.preventDefault();
     const submitBtn = document.getElementById('btn-submit-recarga');
     const numeroCuenta = document.getElementById('recarga-cuenta').value;
-    const numeroTarjeta = document.getElementById('recarga-tarjeta').value;
+    const tarjetaId = Number(document.getElementById('recarga-tarjeta').value);
     const monto = Number.parseFloat(document.getElementById('recarga-monto').value);
 
     setButtonLoading(submitBtn, true, 'Recargando...');
     try {
       const res = await api.createRecarga({
         numero_cuenta: numeroCuenta,
-        numero_tarjeta: numeroTarjeta,
+        tarjeta_id: tarjetaId,
         monto
       });
       document.getElementById('recarga-monto').value = '';
@@ -391,7 +396,8 @@ function bindEvents() {
       tarjetaNumeroInput,
       document.getElementById('tarjeta-numero-feedback'),
       tarjetaExpInput,
-      document.getElementById('tarjeta-expiracion-feedback')
+      document.getElementById('tarjeta-expiracion-feedback'),
+      state.editingTarjetaId !== null
     );
   };
   tarjetaNumeroInput?.addEventListener('input', onCardInput);
@@ -457,11 +463,13 @@ function bindEvents() {
 
   document.getElementById('form-tarjeta')?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const isEdit = state.editingTarjetaId !== null;
     const isValid = updateCardValidationUI(
       tarjetaNumeroInput,
       document.getElementById('tarjeta-numero-feedback'),
       tarjetaExpInput,
-      document.getElementById('tarjeta-expiracion-feedback')
+      document.getElementById('tarjeta-expiracion-feedback'),
+      isEdit
     );
     if (!isValid) {
       showToast('Revisa el número de tarjeta (16 dígitos) y la fecha MM/AA.', 'error');
@@ -469,16 +477,18 @@ function bindEvents() {
     }
 
     const submitBtn = document.getElementById('btn-submit-tarjeta');
+    const rawNumero = tarjetaNumeroInput.value.trim();
     const payload = {
       cliente_id: Number(document.getElementById('tarjeta-cliente').value),
       banco: document.getElementById('tarjeta-banco').value.trim(),
-      numero_tarjeta: tarjetaNumeroInput.value.trim(),
       fecha_expiracion: tarjetaExpInput.value.trim()
     };
+    if (!isEdit || rawNumero !== '') {
+      payload.numero_tarjeta = rawNumero;
+    }
 
     setButtonLoading(submitBtn, true, 'Guardando...');
     try {
-      const isEdit = state.editingTarjetaId !== null;
       const res = isEdit
         ? await api.updateTarjeta(state.editingTarjetaId, payload)
         : await api.createTarjeta(payload);

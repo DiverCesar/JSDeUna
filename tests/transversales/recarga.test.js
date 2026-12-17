@@ -71,13 +71,23 @@ describe('Pruebas Transversales: Flujo de Recarga con Tarjeta y Seed', () => {
     expect(cuentaDb.saldo).toBeCloseTo(150.0 + monto, 2);
 
     const tx = await transacciones.findOne({
-      origen: tarjetaValida.numero_tarjeta,
+      origen: `**** **** **** ${tarjetaValida.numero_tarjeta.slice(-4)}`,
       destino: cuentaRecarga.numero_cuenta,
       estado: 'CONFIRMADA'
     });
     expect(tx).toBeTruthy();
     expect(tx.quien).toBe('Carla Titular');
     expect(tx.tipo).toBe('recarga');
+
+    const byIdRes = await request(app)
+      .post('/api/deuna/recarga')
+      .send({
+        numero_cuenta: cuentaRecarga.numero_cuenta,
+        tarjeta_id: tarjetaValida.id,
+        monto: 20.0
+      });
+    expect(byIdRes.status).toBe(200);
+    expect(byIdRes.body.transaccion.origen).toBe(`**** **** **** ${tarjetaValida.numero_tarjeta.slice(-4)}`);
   });
 
   test('usa Desconocido cuando el titular de la cuenta no existe en clientes', async () => {
@@ -120,7 +130,7 @@ describe('Pruebas Transversales: Flujo de Recarga con Tarjeta y Seed', () => {
     expect(cuentaDb.saldo).toBe(150.0);
 
     const txFallida = await transacciones.findOne({
-      origen: tarjetaExpirada.numero_tarjeta,
+      origen: `**** **** **** ${tarjetaExpirada.numero_tarjeta.slice(-4)}`,
       destino: cuentaRecarga.numero_cuenta,
       estado: 'FALLIDA'
     });

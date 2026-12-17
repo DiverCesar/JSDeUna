@@ -10,6 +10,7 @@ describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
   let otroTitular;
   let seededTarjetas;
   let tarjetaCreada;
+  let numeroTarjetaCreada;
 
   beforeAll(async () => {
     titular = await scope.createCliente({ nombre: 'Titular Tarjetas' });
@@ -33,8 +34,10 @@ describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
     expect(res.status).toBe(201);
     expect(res.body.ok).toBe(true);
     expect(res.body.tarjeta._id).toBeTruthy();
-    expect(res.body.tarjeta.numero_tarjeta).toBe(payload.numero_tarjeta);
+    expect(res.body.tarjeta.numero_tarjeta).toBe(`**** **** **** ${payload.numero_tarjeta.slice(-4)}`);
+    expect(res.body.tarjeta.numero_tarjeta).not.toBe(payload.numero_tarjeta);
     tarjetaCreada = res.body.tarjeta;
+    numeroTarjetaCreada = payload.numero_tarjeta;
 
     const { tarjetas } = await getCollections();
     const enDb = await tarjetas.findOne({ id: payload.id });
@@ -71,7 +74,7 @@ describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
 
     const dupNum = await request(app).post('/api/deuna/tarjetas').send({
       cliente_id: titular.id,
-      numero_tarjeta: tarjetaCreada.numero_tarjeta,
+      numero_tarjeta: numeroTarjetaCreada,
       banco: 'Banco Guayaquil',
       fecha_expiracion: '05/31'
     });
@@ -114,15 +117,16 @@ describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
   test('GET /api/deuna/tarjetas/:id consulta por id, _id, numero y devuelve 404', async () => {
     const byId = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada.id}`);
     expect(byId.status).toBe(200);
-    expect(byId.body.numero_tarjeta).toBe(tarjetaCreada.numero_tarjeta);
+    expect(byId.body.numero_tarjeta).toBe(`**** **** **** ${numeroTarjetaCreada.slice(-4)}`);
 
     const byObjectId = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada._id}`);
     expect(byObjectId.status).toBe(200);
     expect(byObjectId.body.id).toBe(tarjetaCreada.id);
 
-    const byNumero = await request(app).get(`/api/deuna/tarjetas/${tarjetaCreada.numero_tarjeta}`);
+    const byNumero = await request(app).get(`/api/deuna/tarjetas/${numeroTarjetaCreada}`);
     expect(byNumero.status).toBe(200);
     expect(byNumero.body.id).toBe(tarjetaCreada.id);
+    expect(byNumero.body.numero_tarjeta).toBe(`**** **** **** ${numeroTarjetaCreada.slice(-4)}`);
 
     const missing = await request(app).get('/api/deuna/tarjetas/999999999');
     expect(missing.status).toBe(404);
@@ -142,7 +146,7 @@ describe('CRUD Tarjetas - Rutas y servicio de tarjetas', () => {
       });
     expect(okRes.status).toBe(200);
     expect(okRes.body.tarjeta.cliente_id).toBe(otroTitular.id);
-    expect(okRes.body.tarjeta.numero_tarjeta).toBe(nuevoNumero);
+    expect(okRes.body.tarjeta.numero_tarjeta).toBe(`**** **** **** ${nuevoNumero.slice(-4)}`);
     expect(okRes.body.tarjeta.banco).toBe('Banco Internacional');
 
     const sameNum = await request(app)

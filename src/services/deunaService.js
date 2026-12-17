@@ -1,5 +1,11 @@
 import { getCollections } from '../db/index.js';
-import { calculateCommission, isCardExpired, serializeDocument } from '../lib/logic.js';
+import {
+  calculateCommission,
+  isCardExpired,
+  maskCardNumber,
+  serializeDocument,
+  serializeTarjeta
+} from '../lib/logic.js';
 
 export async function createTransfer(payload = {}, clientIp = 'unknown') {
   const { cuentas, clientes, transacciones } = await getCollections();
@@ -68,26 +74,34 @@ export async function createTransfer(payload = {}, clientIp = 'unknown') {
 export async function createRecharge(payload = {}, clientIp = 'unknown') {
   const { cuentas, tarjetas, clientes, transacciones } = await getCollections();
   const numeroCuenta = payload.numero_cuenta;
+  const tarjetaId = payload.tarjeta_id !== undefined && payload.tarjeta_id !== null && payload.tarjeta_id !== ''
+    ? Number(payload.tarjeta_id)
+    : null;
   const numeroTarjeta = payload.numero_tarjeta;
   const monto = Number(payload.monto || 0);
 
-  if (!numeroCuenta || !numeroTarjeta || Number.isNaN(monto) || monto <= 0) {
+  const hasValidCardRef = (tarjetaId !== null && !Number.isNaN(tarjetaId) && tarjetaId > 0) || Boolean(numeroTarjeta);
+  if (!numeroCuenta || !hasValidCardRef || Number.isNaN(monto) || monto <= 0) {
     return { ok: false, error: 'Datos incompletos o monto inválido' };
   }
 
   const cuenta = await cuentas.findOne({ numero_cuenta: numeroCuenta });
   if (!cuenta) return { ok: false, error: 'Cuenta no encontrada' };
 
-  const tarjeta = await tarjetas.findOne({ numero_tarjeta: numeroTarjeta, cliente_id: cuenta.cliente_id });
+  const tarjetaFilter = tarjetaId !== null
+    ? { id: tarjetaId, cliente_id: cuenta.cliente_id }
+    : { numero_tarjeta: numeroTarjeta, cliente_id: cuenta.cliente_id };
+  const tarjeta = await tarjetas.findOne(tarjetaFilter);
   if (!tarjeta) return { ok: false, error: 'Tarjeta no encontrada o no pertenece al cliente de la cuenta' };
 
+  const origenEnmascarado = maskCardNumber(tarjeta.numero_tarjeta);
   const clienteOrigen = await clientes.findOne({ id: cuenta.cliente_id });
   const quien = clienteOrigen ? clienteOrigen.nombre : 'Desconocido';
 
   if (isCardExpired(tarjeta.fecha_expiracion)) {
     const transaccionFallida = {
       quien,
-      origen: numeroTarjeta,
+      origen: origenEnmascarado,
       destino: numeroCuenta,
       monto,
       comision: 0,
@@ -105,7 +119,7 @@ export async function createRecharge(payload = {}, clientIp = 'unknown') {
 
   const transaccion = {
     quien,
-    origen: numeroTarjeta,
+    origen: origenEnmascarado,
     destino: numeroCuenta,
     monto,
     comision: 0,
@@ -123,7 +137,7 @@ export async function listData() {
   const { cuentas, tarjetas, transacciones } = await getCollections();
   return {
     cuentas: (await cuentas.find({}).toArray()).map(serializeDocument),
-    tarjetas: (await tarjetas.find({}).toArray()).map(serializeDocument),
+    tarjetas: (await tarjetas.find({}).toArray()).map(serializeTarjeta),
     transacciones: (await transacciones.find({}).sort({ cuando: -1 }).toArray()).map(serializeDocument)
   };
 }

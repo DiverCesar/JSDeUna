@@ -20,11 +20,26 @@ export function isCardExpired(expirationDate) {
   return now > expiresAt;
 }
 
+export function maskCardNumber(cardNumber) {
+  if (!cardNumber) return '**** **** **** ****';
+  const clean = String(cardNumber).replace(/\s+/g, '');
+  return `**** **** **** ${clean.slice(-4)}`;
+}
+
 export function serializeDocument(document) {
   if (!document) return null;
   const clone = { ...document };
   if (clone._id) clone._id = String(clone._id);
   return clone;
+}
+
+export function serializeTarjeta(document) {
+  const serialized = serializeDocument(document);
+  if (!serialized) return null;
+  if (serialized.numero_tarjeta) {
+    serialized.numero_tarjeta = maskCardNumber(serialized.numero_tarjeta);
+  }
+  return serialized;
 }
 
 export function parsePaginationParams(query = {}) {

@@ -1,6 +1,6 @@
 import { ObjectId } from 'mongodb';
 import { getCollections } from '../db/index.js';
-import { serializeDocument } from '../lib/logic.js';
+import { serializeTarjeta } from '../lib/logic.js';
 
 const CARD_REGEX = /^\d{16}$/;
 const EXPIRATION_REGEX = /^(0[1-9]|1[0-2])\/\d{2}$/;
@@ -86,7 +86,7 @@ export async function getTarjetasPaginated({ page = 1, limit = 6 } = {}) {
   ]);
 
   const totalPages = Math.max(1, Math.ceil(total / limitNum));
-  const serialized = list.map(serializeDocument);
+  const serialized = list.map(serializeTarjeta);
 
   return {
     tarjetas: serialized,
@@ -104,7 +104,7 @@ export async function listAllTarjetas(options) {
   }
   const { tarjetas } = await getCollections();
   const list = await tarjetas.find({}).sort({ id: 1 }).toArray();
-  return list.map(serializeDocument);
+  return list.map(serializeTarjeta);
 }
 
 export async function getTarjeta(param) {
@@ -113,7 +113,7 @@ export async function getTarjeta(param) {
 
   const { tarjetas } = await getCollections();
   const tarjeta = await tarjetas.findOne(query);
-  return serializeDocument(tarjeta);
+  return serializeTarjeta(tarjeta);
 }
 
 export async function createTarjeta(payload = {}) {
@@ -164,7 +164,7 @@ export async function createTarjeta(payload = {}) {
     ok: true,
     status: 201,
     message: 'Tarjeta creada exitosamente',
-    tarjeta: serializeDocument({ ...nuevaTarjeta, _id: result.insertedId })
+    tarjeta: serializeTarjeta({ ...nuevaTarjeta, _id: result.insertedId })
   };
 }
 
@@ -258,7 +258,7 @@ export async function updateTarjeta(param, payload = {}) {
     ok: true,
     status: 200,
     message: 'Tarjeta actualizada exitosamente',
-    tarjeta: serializeDocument(resultado)
+    tarjeta: serializeTarjeta(resultado)
   };
 }
 
