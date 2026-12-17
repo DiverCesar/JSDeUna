@@ -1,6 +1,6 @@
 # JSDeUna
 
-Aplicación web para simular operaciones bancarias inmediatas. El backend está construido con Node.js, Express y MongoDB; el frontend utiliza Vue 3 y Tailwind CSS.
+Aplicación web para simular operaciones bancarias inmediatas. El backend está construido con Node.js (ESM), Express 4 y MongoDB; el frontend está modularizado en JavaScript ESM y CSS local compatible con una política Content-Security-Policy estricta.
 
 ## Contenido
 
@@ -9,34 +9,35 @@ Aplicación web para simular operaciones bancarias inmediatas. El backend está 
 - [Requisitos](#requisitos)
 - [Instalación y configuración](#instalación-y-configuración)
 - [Ejecución](#ejecución)
+- [Seguridad (AppSec)](#seguridad-appsec)
 - [API REST](#api-rest)
-- [Pruebas y calidad](#pruebas-y-calidad)
+- [Pruebas, cobertura y rendimiento](#pruebas-cobertura-y-rendimiento)
 - [Estructura del proyecto](#estructura-del-proyecto)
 
 ## Funcionalidades
 
-- CRUD REST para Clientes, Cuentas, Tarjetas y Transacciones.
-- Paginación de Clientes y Tarjetas (6 registros por defecto).
-- Transferencias entre cuentas con comisión interbancaria y validación de saldo.
-- Recargas de cuentas con tarjeta y validación de vigencia y titularidad.
-- Historial de transacciones confirmadas y fallidas.
-- Datos semilla para iniciar la aplicación con información de ejemplo.
+- CRUD REST completo para Clientes, Cuentas, Tarjetas y Transacciones.
+- Paginación del lado del servidor para Clientes y Tarjetas (6 registros por defecto).
+- Transferencias entre cuentas con comisión interbancaria de `$0.40` (`$0.00` mismo banco), validación de estado de cuenta y débito atómico condicional en MongoDB para prevenir condiciones de carrera y saldos negativos.
+- Recargas de cuentas con tarjeta validando titularidad y vigencia (`MM/AA`).
+- Integridad referencial: bloquea con `409 Conflict` la eliminación de clientes con cuentas o tarjetas vinculadas.
+- Historial de transacciones confirmadas y fallidas con filtros por tipo y estado.
+- Interfaz web organizada en 5 pestañas (`Operar`, `Clientes`, `Cuentas`, `Tarjetas`, `Transacciones`) con modales, confirmación explícita antes de borrar, validación visual inmediata y notificaciones toast.
 
 ## Tecnologías
 
-- Node.js (el proyecto declara Node.js 22+).
-- Express 4.
-- MongoDB y el driver oficial `mongodb`.
-- Vue 3 y Tailwind CSS desde CDN.
-- Jest para las suites CRUD y transversales; Supertest para las solicitudes HTTP de integración.
-- `node:test` para las pruebas nativas que permanecen en `test/`.
-- ESLint para análisis estático.
+- Node.js 22+ (ECMAScript Modules).
+- Express 4 y driver oficial `mongodb` (`^7.10.1`).
+- Seguridad: `helmet`, `cors`, `express-rate-limit` y sanitizador recursivo anti-NoSQL Injection.
+- Frontend modular en `public/js/` y estilos en `public/css/styles.css` sin código en línea.
+- Pruebas y calidad: Jest + Supertest, Playwright E2E, Apache JMeter 5.6+, ESLint Flat Config y SonarQube (`coverage/lcov.info`).
 
 ## Requisitos
 
 - Node.js 22 o superior.
 - npm.
 - MongoDB local o una URL válida de MongoDB Atlas accesible desde la máquina.
+- Apache JMeter 5.6+ (opcional, para ejecutar los planes en `performance/`).
 
 ## Instalación y configuración
 
@@ -58,18 +59,18 @@ En Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-Configura `.env` según la conexión de MongoDB que vayas a utilizar:
+Variables de entorno principales:
 
 | Variable | Uso | Valor de ejemplo |
 |---|---|---|
 | `PORT` | Puerto HTTP de la aplicación | `3000` |
 | `MONGO_URI` | URI de conexión a MongoDB | `mongodb://localhost:27017/` |
-| `DB_NAME` | Nombre de la base de datos de la aplicación | `deuna_db` |
-| `IP_ADDRESS` | IP usada por la configuración de la aplicación | `127.0.0.1` |
+| `DB_NAME` | Nombre de la base de datos | `deuna_db` |
+| `IP_ADDRESS` | IP usada por el seed inicial | `127.0.0.1` |
+| `ALLOWED_ORIGINS` | Orígenes permitidos en CORS (separados por coma) | `http://localhost:3000` |
+| `ENABLE_RATE_LIMIT` | Activa/desactiva rate-limit en endpoints financieros (`true` por defecto) | `true` |
 
-No subas `.env` al repositorio. Usa `.env.example` como plantilla.
-
-Las pruebas transversales cargan `.env.test` y usan por defecto la base `deuna_test_db`. Requieren una instancia MongoDB accesible. Evita configurar la base de pruebas con el mismo nombre que tu base con información importante: las pruebas crean y borran datos de prueba.
+No subas `.env` al repositorio. Las pruebas automatizadas cargan `.env.test` y operan sobre `deuna_test_db` mediante fixtures aislados en `tests/helpers/fixtures.js`.
 
 ## Ejecución
 
@@ -79,256 +80,61 @@ Iniciar normalmente:
 npm start
 ```
 
-Modo desarrollo con reinicio al cambiar archivos:
+Modo desarrollo con reinicio automático:
 
 ```bash
 npm run dev
 ```
 
-Abre la dirección correspondiente al valor de `PORT`, por defecto:
+Abre la URL configurada según `PORT` (por defecto `http://localhost:3000`). Al iniciar, `server.js` conecta a MongoDB, ejecuta `seedDatabase()` (solo inserta si las colecciones están vacías) y levanta el servidor HTTP.
 
-```text
-http://localhost:3000
-```
+## Seguridad (AppSec)
 
-La aplicación ejecuta la conexión a MongoDB y la carga semilla al iniciar. El seed inserta los datos de ejemplo cuando las colecciones están vacías.
+Toda la configuración defensiva está centralizada en `src/config/security.js`:
+
+- **Helmet y cabeceras HTTP:** CSP estricta (`default-src 'self'`, sin `'unsafe-inline'` ni `'unsafe-eval'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` y `x-powered-by` deshabilitado.
+- **CORS restringido:** acepta únicamente los orígenes declarados en `ALLOWED_ORIGINS`.
+- **Anti-NoSQL Injection:** `noSqlSanitizer` inspecciona recursivamente `req.body`, `req.query` y `req.params`, rechazando con HTTP `400` claves que comiencen con `$` o contengan `.`.
+- **Rate Limiting:** `express-rate-limit` sobre `/api/deuna/transferencia` y `/api/deuna/recarga` (HTTP `429` al superar el límite), desactivable con `ENABLE_RATE_LIMIT=false` para pruebas de carga.
+- **Límite de payload:** `express.json({ limit: '100kb' })` (HTTP `413` ante cuerpos excesivos).
+
+Documentación y evidencias de auditoría OWASP ZAP disponibles en `guiaSecurity.md`, `explicacionSecurity.md` y `out/`.
 
 ## API REST
 
 ### URL base y formato
 
-Todos los endpoints usan el prefijo:
-
-```text
-/api/deuna
-```
-
-Los endpoints que reciben datos esperan JSON con el encabezado:
-
-```http
-Content-Type: application/json
-```
-
-Los identificadores en rutas se escriben como `:id`. Según la entidad, se aceptan IDs numéricos y/o identificadores alternativos indicados en las tablas.
+Todos los endpoints viven bajo `/api/deuna` y aceptan/responden JSON (`Content-Type: application/json`).
 
 ### Resumen de endpoints
 
 | Entidad / operación | Método | Endpoint | Descripción |
 |---|---|---|---|
-| Clientes | GET | `/api/deuna/clientes` | Lista clientes paginados. |
+| Clientes | GET | `/api/deuna/clientes` | Lista clientes paginados (`page`, `limit`). |
 | Clientes | GET | `/api/deuna/clientes?all=true` | Lista todos los clientes. |
-| Clientes | GET | `/api/deuna/clientes/:id` | Busca por ID, ObjectId, email o teléfono. |
-| Clientes | POST | `/api/deuna/clientes` | Crea un cliente. |
-| Clientes | PUT | `/api/deuna/clientes/:id` | Actualiza campos de un cliente. |
-| Clientes | DELETE | `/api/deuna/clientes/:id` | Elimina si no tiene cuentas ni tarjetas asociadas. |
+| Clientes | GET | `/api/deuna/clientes/:id` | Busca por ID numérico, ObjectId, email o teléfono. |
+| Clientes | POST | `/api/deuna/clientes` | Crea un cliente (valida nombre, email y teléfono `09XXXXXXXX`). |
+| Clientes | PUT | `/api/deuna/clientes/:id` | Actualiza campos de un cliente validando duplicados. |
+| Clientes | DELETE | `/api/deuna/clientes/:id` | Elimina si no tiene cuentas ni tarjetas vinculadas (`409` si las tiene). |
 | Cuentas | GET | `/api/deuna/cuentas` | Lista todas las cuentas. |
-| Cuentas | GET | `/api/deuna/cuentas/:id` | Busca por ID numérico o número de cuenta. |
-| Cuentas | POST | `/api/deuna/cuentas` | Crea una cuenta. |
-| Cuentas | PUT | `/api/deuna/cuentas/:id` | Actualiza alias, saldo o estado. |
-| Cuentas | DELETE | `/api/deuna/cuentas/:id` | Elimina por ID numérico o número de cuenta. |
-| Tarjetas | GET | `/api/deuna/tarjetas` | Lista tarjetas paginadas. |
+| Cuentas | GET | `/api/deuna/cuentas/:id` | Busca por número de cuenta, ID numérico u ObjectId. |
+| Cuentas | POST | `/api/deuna/cuentas` | Crea una cuenta validando campos y duplicados. |
+| Cuentas | PUT | `/api/deuna/cuentas/:id` | Actualiza alias, saldo, banco o estado (`ACTIVA`/`BLOQUEADA`). |
+| Cuentas | DELETE | `/api/deuna/cuentas/:id` | Elimina por número de cuenta, ID numérico u ObjectId. |
+| Tarjetas | GET | `/api/deuna/tarjetas` | Lista tarjetas paginadas (`page`, `limit`). |
 | Tarjetas | GET | `/api/deuna/tarjetas?all=true` | Lista todas las tarjetas. |
-| Tarjetas | GET | `/api/deuna/tarjetas/:id` | Busca por ID, ObjectId o número de tarjeta. |
-| Tarjetas | POST | `/api/deuna/tarjetas` | Crea una tarjeta. |
+| Tarjetas | GET | `/api/deuna/tarjetas/:id` | Busca por ID numérico, ObjectId o número de 16 dígitos. |
+| Tarjetas | POST | `/api/deuna/tarjetas` | Crea una tarjeta validando titular, 16 dígitos y `MM/AA`. |
 | Tarjetas | PUT | `/api/deuna/tarjetas/:id` | Actualiza campos de una tarjeta. |
-| Tarjetas | DELETE | `/api/deuna/tarjetas/:id` | Elimina por ID, ObjectId o número de tarjeta. |
-| Transacciones | GET | `/api/deuna/transacciones` | Lista transacciones, de más reciente a más antigua. |
+| Tarjetas | DELETE | `/api/deuna/tarjetas/:id` | Elimina una tarjeta. |
+| Transacciones | GET | `/api/deuna/transacciones` | Lista transacciones ordenadas de más reciente a más antigua. |
 | Transacciones | GET | `/api/deuna/transacciones/:id` | Busca por ID numérico u ObjectId. |
-| Transacciones | POST | `/api/deuna/transacciones` | Crea un registro de transacción. |
+| Transacciones | POST | `/api/deuna/transacciones` | Registra una transacción manual. |
 | Transacciones | PUT | `/api/deuna/transacciones/:id` | Actualiza campos de una transacción. |
-| Transacciones | DELETE | `/api/deuna/transacciones/:id` | Elimina por ID numérico u ObjectId. |
-| Semilla | POST | `/api/deuna/seed` | Inserta datos de ejemplo en colecciones vacías. |
-| Transferencias | POST | `/api/deuna/transferencia` | Ejecuta transferencia entre cuentas. |
-| Recargas | POST | `/api/deuna/recarga` | Recarga una cuenta usando una tarjeta. |
-
-### Clientes
-
-El listado paginado acepta `page` (entero desde 1) y `limit` (entero entre 1 y 100). El valor predeterminado es `page=1&limit=6`. Para obtener toda la colección, usa `?all=true`.
-
-Campos para crear:
-
-| Campo | Tipo | Reglas principales |
-|---|---|---|
-| `nombre` | String | Obligatorio, mínimo 3 caracteres. |
-| `email` | String | Obligatorio, formato de correo válido y único. |
-| `telefono` | String | Obligatorio, formato `09XXXXXXXX` y único. |
-
-Ejemplos:
-
-```bash
-curl "http://localhost:3000/api/deuna/clientes?page=1&limit=6"
-curl "http://localhost:3000/api/deuna/clientes?all=true"
-curl "http://localhost:3000/api/deuna/clientes/1"
-```
-
-Crear:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/clientes \
-  -H "Content-Type: application/json" \
-  -d '{"nombre":"Valeria Morales","email":"valeria.morales@email.com","telefono":"0998877665"}'
-```
-
-Actualizar únicamente los campos enviados:
-
-```bash
-curl -X PUT http://localhost:3000/api/deuna/clientes/11 \
-  -H "Content-Type: application/json" \
-  -d '{"nombre":"Valeria M. Morales","telefono":"0998877660"}'
-```
-
-Eliminar:
-
-```bash
-curl -X DELETE http://localhost:3000/api/deuna/clientes/11
-```
-
-La eliminación devuelve `409 Conflict` si el cliente tiene cuentas o tarjetas asociadas.
-
-### Cuentas
-
-El listado de cuentas devuelve todas las cuentas. La consulta individual acepta el ID numérico o el número de cuenta.
-
-Campos principales:
-
-| Campo | Tipo | Uso |
-|---|---|---|
-| `cliente_id` | Number | ID numérico del cliente titular. |
-| `numero_cuenta` | String | Número único usado para identificar la cuenta. |
-| `alias` | String | Alias de la cuenta. |
-| `saldo` | Number | Saldo inicial o actualizado. |
-| `estado_cuenta` | String | Estado, normalmente `ACTIVA` o `BLOQUEADA`. |
-
-Crear:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/cuentas \
-  -H "Content-Type: application/json" \
-  -d '{"cliente_id":1,"numero_cuenta":"0998877665","alias":"valeria","saldo":250,"estado_cuenta":"ACTIVA"}'
-```
-
-Actualizar (por ejemplo, por ID numérico):
-
-```bash
-curl -X PUT http://localhost:3000/api/deuna/cuentas/11 \
-  -H "Content-Type: application/json" \
-  -d '{"alias":"valeria-ahorros","saldo":300,"estado_cuenta":"ACTIVA"}'
-```
-
-Eliminar por ID o número de cuenta:
-
-```bash
-curl -X DELETE http://localhost:3000/api/deuna/cuentas/11
-```
-
-### Tarjetas
-
-El listado paginado usa `page` y `limit` con los mismos valores permitidos que Clientes; también acepta `?all=true`. La búsqueda individual acepta ID numérico, ObjectId o número de tarjeta.
-
-Campos para crear:
-
-| Campo | Tipo | Reglas principales |
-|---|---|---|
-| `cliente_id` | Number | ID de un cliente existente. |
-| `numero_tarjeta` | String | 16 dígitos. |
-| `banco` | String | Nombre del banco, mínimo 2 caracteres. |
-| `fecha_expiracion` | String | Formato `MM/AA`. |
-
-Ejemplos:
-
-```bash
-curl "http://localhost:3000/api/deuna/tarjetas?page=1&limit=6"
-curl "http://localhost:3000/api/deuna/tarjetas?all=true"
-curl "http://localhost:3000/api/deuna/tarjetas/1"
-```
-
-Crear:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/tarjetas \
-  -H "Content-Type: application/json" \
-  -d '{"cliente_id":1,"numero_tarjeta":"4111222233334444","banco":"Banco Pichincha","fecha_expiracion":"12/28"}'
-```
-
-Actualizar y eliminar:
-
-```bash
-curl -X PUT http://localhost:3000/api/deuna/tarjetas/1 \
-  -H "Content-Type: application/json" \
-  -d '{"banco":"Banco Guayaquil","fecha_expiracion":"10/29"}'
-
-curl -X DELETE http://localhost:3000/api/deuna/tarjetas/1
-```
-
-### Transacciones
-
-Las transacciones pueden generarse automáticamente al realizar transferencias y recargas, o registrarse directamente mediante el CRUD. Las creadas por las operaciones del negocio pueden no tener un ID numérico; para esas se utiliza el ObjectId devuelto en `_id`.
-
-Campos para crear:
-
-| Campo | Tipo | Reglas / valor predeterminado |
-|---|---|---|
-| `quien` | String | Obligatorio. |
-| `origen` | String | Obligatorio. |
-| `destino` | String | Obligatorio. |
-| `monto` | Number | Obligatorio, mayor que cero. |
-| `tipo` | String | Obligatorio, por ejemplo `transferencia` o `recarga`. |
-| `comision` | Number | Opcional, predeterminado `0`, no negativa. |
-| `estado` | String | Opcional, predeterminado `CONFIRMADA`. |
-| `cuando` | String | Opcional, predeterminado a la fecha/hora actual en ISO. |
-| `desde_donde` | String | Opcional, predeterminado `manual`. |
-| `motivo` | String | Opcional; puede describir una operación fallida. |
-
-Ejemplos:
-
-```bash
-curl http://localhost:3000/api/deuna/transacciones
-curl http://localhost:3000/api/deuna/transacciones/1
-```
-
-Crear:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/transacciones \
-  -H "Content-Type: application/json" \
-  -d '{"quien":"Valeria Morales","origen":"0998877665","destino":"0987654321","monto":25,"comision":0.4,"tipo":"transferencia","estado":"CONFIRMADA"}'
-```
-
-Actualizar y eliminar:
-
-```bash
-curl -X PUT http://localhost:3000/api/deuna/transacciones/1 \
-  -H "Content-Type: application/json" \
-  -d '{"monto":30,"estado":"CONFIRMADA"}'
-
-curl -X DELETE http://localhost:3000/api/deuna/transacciones/1
-```
-
-### Operaciones de negocio y semilla
-
-Crear datos de ejemplo:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/seed
-```
-
-Transferir entre cuentas. Si los bancos son distintos, se aplica una comisión de `$0.40`; el saldo origen debe cubrir monto y comisión:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/transferencia \
-  -H "Content-Type: application/json" \
-  -d '{"origen":"0991234567","destino":"0987654321","monto":25}'
-```
-
-Recargar una cuenta con una tarjeta vigente perteneciente al titular de la cuenta:
-
-```bash
-curl -X POST http://localhost:3000/api/deuna/recarga \
-  -H "Content-Type: application/json" \
-  -d '{"numero_cuenta":"0991234567","numero_tarjeta":"4111222233334444","monto":50}'
-```
-
-Las respuestas exitosas de transferencia/recarga usan HTTP `200`; errores de validación o reglas de negocio usan HTTP `400`. Los registros fallidos de las reglas que generan auditoría se conservan en `transacciones`.
+| Transacciones | DELETE | `/api/deuna/transacciones/:id` | Elimina una transacción. |
+| Semilla | POST | `/api/deuna/seed` | Inserta datos iniciales en colecciones vacías. |
+| Transferencias | POST | `/api/deuna/transferencia` | Ejecuta transferencia atómica con comisión interbancaria de `$0.40`. |
+| Recargas | POST | `/api/deuna/recarga` | Recarga una cuenta con tarjeta vigente del titular. |
 
 ### Códigos HTTP comunes
 
@@ -336,76 +142,95 @@ Las respuestas exitosas de transferencia/recarga usan HTTP `200`; errores de val
 |---|---|
 | `200 OK` | Consulta, actualización, eliminación u operación completada. |
 | `201 Created` | Registro creado correctamente. |
-| `400 Bad Request` | Datos inválidos o regla de negocio incumplida. |
-| `404 Not Found` | No existe el registro solicitado. |
-| `409 Conflict` | Dato duplicado o eliminación impedida por integridad referencial. |
+| `400 Bad Request` | Datos inválidos, regla de negocio incumplida o payload NoSQL bloqueado. |
+| `404 Not Found` | Registro no encontrado. |
+| `409 Conflict` | Dato duplicado o eliminación bloqueada por integridad referencial. |
+| `413 Payload Too Large` | Cuerpo JSON superior a `100kb`. |
+| `429 Too Many Requests` | Límite de tasa excedido en `/transferencia` o `/recarga`. |
 | `500 Internal Server Error` | Error inesperado del servidor o base de datos. |
 
-## Pruebas y calidad
+## Pruebas, cobertura y rendimiento
 
-### Jest: seis suites CRUD y de reglas de negocio
-
-Jest descubre seis archivos en `tests/`: una suite para cada entidad (clientes, cuentas, tarjetas y transacciones) y dos suites para las reglas de negocio (transferencias y recargas). Antes aparecían solo dos suites porque Jest estaba configurado para buscar en `tests/`, mientras que los archivos CRUD estaban en `test/` y usaban `node:test`. Las pruebas CRUD validan las operaciones de cada entidad; las transversales usan Supertest y verifican también los cambios en MongoDB.
-
-```bash
-# Ejecutar las seis suites
-npm test
-
-# Ejecutar las seis suites y generar el reporte de cobertura en coverage/
-npm test -- --coverage
-
-# Ejecutar Jest directamente (Node.js 22 necesita habilitar los módulos ESM)
-NODE_OPTIONS=--experimental-vm-modules npx jest --coverage
-```
-
-En Windows PowerShell, configura la variable antes de invocar Jest:
-
-```powershell
-$env:NODE_OPTIONS="--experimental-vm-modules"
-npx jest --coverage
-```
-
-El comando `npx jest --coverage` sin esa opción puede fallar en Node.js 22 antes de ejecutar las pruebas, porque el proyecto usa módulos ESM. La alternativa `npm test -- --coverage` ya activa el soporte ESM.
-
-Las suites cargan `.env.test`, que por defecto usa la base `deuna_test_db`. MongoDB debe estar activo y accesible; usa una base dedicada a pruebas, ya que las pruebas crean y borran registros de prueba.
-
-| Tipo | Archivo |
-|---|---|
-| CRUD de clientes | `tests/entidades/cliente_crud.test.js` |
-| CRUD de cuentas | `tests/entidades/cuentas_crud.test.js` |
-| CRUD de tarjetas | `tests/entidades/tarjeta_crud.test.js` |
-| CRUD de transacciones | `tests/entidades/transaccion_crud.test.js` |
-| Regla de transferencia | `tests/transversales/transferencia.test.js` |
-| Regla de recarga | `tests/transversales/recarga.test.js` |
-
-### Node.js Test Runner
-
-Las pruebas nativas que aún están en `test/` se ejecutan por separado con `node:test`:
-
-```bash
-npm run test:native
-```
-
-### ESLint
-
-Analizar el código del repositorio:
+### 1. Análisis estático (ESLint)
 
 ```bash
 npm run lint
 ```
 
+### 2. Pruebas unitarias, CRUD y transversales (Jest + Supertest)
+
+El proyecto cuenta con **12 suites (98 pruebas)** organizadas en `tests/unit/`, `tests/entidades/` y `tests/transversales/`. Reporta cobertura en `text` y `lcov` (`coverage/lcov.info`) sobre `src/**/*.js` y se integra con SonarQube mediante `sonar-project.properties`.
+
+```bash
+npm test
+npm test -- --coverage
+```
+
+| Categoría | Suites |
+|---|---|
+| Unitarias (`tests/unit/`) | `logic.test.js`, `db.test.js`, `routes_errors.test.js`, `security.test.js`, `security_edge_cases.test.js` |
+| Entidades (`tests/entidades/`) | `cliente_crud.test.js`, `cuentas_crud.test.js`, `tarjeta_crud.test.js`, `transaccion_crud.test.js` |
+| Transversales (`tests/transversales/`) | `transferencia.test.js`, `recarga.test.js`, `concurrencia_limites.test.js` |
+
+### 3. Pruebas E2E en navegador real (Playwright)
+
+Ejecuta **10 pruebas E2E** (`tests/e2e/flujos_principales.spec.js` y `tests/e2e/clientes_tarjetas_ui.spec.js`) levantando automáticamente `server.js` contra `.env.test` en un puerto dedicado:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+### 4. Pruebas de carga y pico (Apache JMeter 5.6+)
+
+Prepara datos consistentes en `deuna_test_db`:
+
+```bash
+npm run test:stress:prepare
+```
+
+Levanta el servidor contra `deuna_test_db` sin rate-limit y ejecuta el plan de estrés o pico:
+
+```bash
+PORT=3000 ENABLE_RATE_LIMIT=false DB_NAME=deuna_test_db npm start
+
+jmeter -n -t performance/deuna_stress.jmx -l performance/resultados.jtl -e -o performance/reporte_html
+jmeter -n -t performance/deuna_spike.jmx -l performance/spike.jtl -e -o performance/reporte_spike
+```
+
+### 5. Auditoría de dependencias y SonarQube
+
+```bash
+npm audit --omit=dev
+sonar-scanner
+```
+
+Para agregar nuevas pruebas siguiendo el patrón de fixtures aislados, consulta [CONTRIBUIR_PRUEBAS.md](CONTRIBUIR_PRUEBAS.md).
+
 ## Estructura del proyecto
 
 ```text
-api_get_service/       Rutas GET de cuentas y rutas antiguas de consulta
-api_post_service/      Rutas POST de operaciones y CRUD de cuentas
-api_put_service/       Ruta antigua PUT de tarjetas
-api_delete_service/    Ruta antigua DELETE de tarjetas
-db_service/            Conexión MongoDB, colecciones y seed del servidor Express
-public/                Interfaz web Vue 3 y Tailwind CSS
-src/routes/            Rutas CRUD actuales de clientes, tarjetas y transacciones
-src/services/          Lógica CRUD y lógica de las operaciones bancarias
-test/                  Pruebas restantes con node:test
-tests/entidades/       Cuatro suites CRUD con Jest
-tests/transversales/   Dos suites de reglas de negocio con Jest y Supertest
+server.js                     Punto de entrada: conexión a MongoDB, seed y listen HTTP
+src/
+  app.js                      Configuración de la instancia Express y montaje de rutas
+  config/security.js          Helmet/CSP, CORS, sanitizador NoSQL, rate-limit y límite JSON
+  db/index.js                 Conexión única MongoDB, colecciones y seedDatabase
+  lib/logic.js                Comisión interbancaria, expiración MM/AA, serialización y paginación
+  routes/                     Rutas REST (clientes, cuentas, tarjetas, transacciones, deuna)
+  services/                   Lógica de negocio y acceso a colecciones
+public/
+  index.html                  Interfaz web sin scripts ni estilos en línea
+  css/styles.css              Estilos locales compatibles con CSP estricta
+  js/                         Módulos frontend (api.js, ui.js, app.js)
+tests/
+  helpers/fixtures.js         Fábrica de fixtures aislados y limpieza selectiva
+  unit/                       Pruebas unitarias, errores HTTP 500 y seguridad ofensiva
+  entidades/                  Suites CRUD HTTP por entidad
+  transversales/              Flujos de transferencia, recarga y concurrencia
+  e2e/                        Suites Playwright en navegador real
+performance/
+  deuna_stress.jmx            Plan JMeter de carga sostenida y estrés transaccional
+  deuna_spike.jmx             Plan JMeter de pico de tráfico (80 usuarios en 5s)
+  prepare_stress.js           Script de seed y normalización de saldos para carga
+out/                          Reportes HTML y capturas de evidencias (OWASP ZAP y JMeter)
 ```
