@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, jest, test } from '@jest/globals';
 import request from 'supertest';
 
+// Mocks de colecciones: permiten verificar que una entrada maliciosa NO llegue a la BD.
 const mockClientes = {
   findOne: jest.fn(async () => null),
   find: jest.fn(() => ({
@@ -36,6 +37,7 @@ const mockTransacciones = {
   insertOne: jest.fn(async () => ({ insertedId: 'mock-tx-id' }))
 };
 
+// Mock del módulo de BD antes de importar la app (ESM).
 jest.unstable_mockModule('../../src/db/index.js', () => ({
   getCollections: jest.fn(async () => ({
     clientes: mockClientes,
@@ -52,33 +54,38 @@ const { createApp } = await import('../../src/app.js');
 const { containsUnsafeNoSqlKeys } = await import('../../src/config/security.js');
 const { escapeHtml, renderAccountCards, renderClientesTable } = await import('../../public/js/ui.js');
 
-describe('Security edge cases and offensive input handling', () => {
+describe('Casos borde y seguridad ofensiva', () => {
+  // App de prueba con rate limit desactivado para aislar los casos ofensivos.
   const app = createApp({ env: { ENABLE_RATE_LIMIT: 'false' } });
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    jest.clearAllMocks(); // Limpia contadores entre pruebas.
   });
 
-  describe('Nested NoSQL injection prevention', () => {
-    test('detects MongoDB operators and dotted keys at deep nesting levels', () => {
+  describe('Prevención de inyección NoSQL anidada', () => {
+    test('detecta operadores MongoDB y claves con punto en niveles profundos', () => {
+      // Operador $ne anidado => debe detectarse (true).
       expect(
         containsUnsafeNoSqlKeys({
           filtro: { usuario: { credenciales: { $ne: null } } }
         })
       ).toBe(true);
 
+      // Operador $where dentro de un arreglo => debe detectarse (true).
       expect(
         containsUnsafeNoSqlKeys({
           movimientos: [{ detalle: { $where: 'sleep(100)' } }]
         })
       ).toBe(true);
 
+      // Clave con punto (ruta peligrosa) => debe detectarse (true).
       expect(
         containsUnsafeNoSqlKeys({
           perfil: { 'cuenta.saldo': 9999 }
         })
       ).toBe(true);
 
+      // Objeto limpio sin operadores ni puntos => seguro (false).
       expect(
         containsUnsafeNoSqlKeys({
           perfil: { nombre: 'Ana Perez', etiquetas: ['ahorro', 'personal'] }
@@ -86,15 +93,16 @@ describe('Security edge cases and offensive input handling', () => {
       ).toBe(false);
     });
 
+    // Casos ofensivos: payload anidado en body de distintos endpoints.
     test.each([
       {
-        label: 'nested $gt in transferencia origen',
+        label: '$gt anidado en origen de transferencia',
         method: 'post',
         path: '/api/deuna/transferencia',
         body: { origen: { auth: { $gt: '' } }, destino: '0987654321', monto: 10 }
       },
       {
-        label: 'nested $regex inside array in recarga',
+        label: '$regex anidado dentro de arreglo en recarga',
         method: 'post',
         path: '/api/deuna/recarga',
         body: {
@@ -105,7 +113,7 @@ describe('Security edge cases and offensive input handling', () => {
         }
       },
       {
-        label: 'nested dotted key in clientes body',
+        label: 'clave con punto anidada en cliente',
         method: 'post',
         path: '/api/deuna/clientes',
         body: {
@@ -116,34 +124,39 @@ describe('Security edge cases and offensive input handling', () => {
         }
       },
       {
-        label: 'nested $ne in cuentas update',
+        label: '$ne anidado en actualización de cuenta',
         method: 'put',
         path: '/api/deuna/cuentas/1',
         body: { alias: { $ne: '' } }
       }
-    ])('blocks $label with HTTP 400 before touching database', async ({ method, path, body }) => {
+    ])('bloquea $label con HTTP 400 antes de tocar la BD', async ({ method, path, body }) => {
       const res = await request(app)[method](path).send(body);
 
+      // Respuesta esperada: rechazo controlado.
       expect(res.status).toBe(400);
       expect(res.body.ok).toBe(false);
+      // Garantía clave: no se ejecutó ninguna operación de BD.
       expect(mockClientes.findOne).not.toHaveBeenCalled();
       expect(mockCuentas.findOne).not.toHaveBeenCalled();
       expect(mockCuentas.updateOne).not.toHaveBeenCalled();
       expect(mockTransacciones.insertOne).not.toHaveBeenCalled();
     });
 
-    test('blocks nested NoSQL operators and dotted keys in query string', async () => {
+    test('bloquea operadores NoSQL y claves con punto en query string', async () => {
+      // Operador en query (?filtro[email][$ne]=admin) => 400.
       const operatorQuery = await request(app).get('/api/deuna/clientes?filtro[email][$ne]=admin');
       expect(operatorQuery.status).toBe(400);
       expect(operatorQuery.body.ok).toBe(false);
 
+      // Clave con punto en query (?filtro[cliente.saldo]=0) => 400 (patrón tipo Spring4Shell/ZAP).
       const dottedQuery = await request(app).get('/api/deuna/cuentas?filtro[cliente.saldo]=0');
       expect(dottedQuery.status).toBe(400);
       expect(dottedQuery.body.ok).toBe(false);
     });
   });
 
-  describe('XSS attempts in nombre and alias fields', () => {
+  describe('Intentos de XSS en campos nombre y alias', () => {
+    // Payloads XSS típicos (script, evento onerror/onload, atributo inyectado).
     const xssPayloads = [
       '<script>alert("xss")</script>',
       '<img src=x onerror=alert(1)>',
@@ -152,8 +165,9 @@ describe('Security edge cases and offensive input handling', () => {
     ];
 
     test.each(xssPayloads)(
-      'keeps API responses as application/json and neutralizes XSS payload %s when rendered',
+      'mantiene respuesta JSON y neutraliza el payload XSS %s al renderizar',
       async (payload) => {
+        // La API recibe el texto y responde JSON (no ejecuta HTML).
         const clienteRes = await request(app).post('/api/deuna/clientes').send({
           nombre: payload,
           email: 'xss.cliente@test.com',
@@ -173,10 +187,12 @@ describe('Security edge cases and offensive input handling', () => {
         expect(cuentaRes.status).toBe(201);
         expect(cuentaRes.headers['content-type']).toMatch(/application\/json/);
 
+        // escapeHtml convierte < > en entidades, evitando que el navegador ejecute el payload.
         const escaped = escapeHtml(payload);
         expect(escaped).not.toContain('<');
         expect(escaped).not.toContain('>');
 
+        // Simula render de tabla de clientes: no debe inyectar tags ejecutables.
         const mockTbody = { innerHTML: '' };
         renderClientesTable(mockTbody, [
           { id: 99, nombre: payload, email: 'xss.cliente@test.com', telefono: '0991112233' }
@@ -186,6 +202,7 @@ describe('Security edge cases and offensive input handling', () => {
         expect(mockTbody.innerHTML).not.toContain('<svg');
         expect(mockTbody.innerHTML).toContain(escaped);
 
+        // Simula render de tarjetas de cuenta: mismo resultado seguro.
         const mockCards = { innerHTML: '' };
         renderAccountCards(mockCards, [
           { numero_cuenta: '0990001112', alias: payload, saldo: 50, estado_cuenta: 'ACTIVA', banco: 'Deuna' }
@@ -197,17 +214,19 @@ describe('Security edge cases and offensive input handling', () => {
       }
     );
 
-    test('enforces CSP without unsafe-inline on HTML entry point as defense-in-depth', async () => {
+    test('aplica CSP sin unsafe-inline en el HTML como defensa en profundidad', async () => {
       const htmlRes = await request(app).get('/');
       const csp = htmlRes.headers['content-security-policy'];
 
+      // Si un XSS llegara al DOM, la CSP bloquea scripts inline/eval.
       expect(htmlRes.status).toBe(200);
       expect(csp).toContain("default-src 'self'");
       expect(csp).not.toContain('unsafe-inline');
       expect(csp).not.toContain('unsafe-eval');
     });
 
-    test('rejects non-string values in nombre and malformed alias', async () => {
+    test('rechaza nombre no-string y alias malformado con HTTP 400', async () => {
+      // nombre numérico => inválido (400).
       const badNombre = await request(app).post('/api/deuna/clientes').send({
         nombre: 12345,
         email: 'valid@test.com',
@@ -215,6 +234,7 @@ describe('Security edge cases and offensive input handling', () => {
       });
       expect(badNombre.status).toBe(400);
 
+      // alias vacío/espacios => inválido (400).
       const emptyAlias = await request(app).post('/api/deuna/cuentas').send({
         numero_cuenta: '0991234567',
         alias: '   ',
@@ -224,11 +244,12 @@ describe('Security edge cases and offensive input handling', () => {
     });
   });
 
-  describe('Zero, negative and invalid amounts in transfers and recharges', () => {
+  describe('Montos en cero, negativos o inválidos en transferencias y recargas', () => {
+    // Valores inválidos: cero, negativos, strings numéricos, texto y null.
     const invalidAmounts = [0, -0.01, -1, -500, '0', '-25', 'abc', null];
 
     test.each(invalidAmounts)(
-      'rejects transferencia with invalid monto=%p (HTTP 400) without updating balances',
+      'rechaza transferencia con monto inválido=%p (HTTP 400) sin alterar saldos',
       async (monto) => {
         const res = await request(app).post('/api/deuna/transferencia').send({
           origen: '0991234567',
@@ -236,9 +257,11 @@ describe('Security edge cases and offensive input handling', () => {
           monto
         });
 
+        // Rechazo de negocio.
         expect(res.status).toBe(400);
         expect(res.body.ok).toBe(false);
         expect(res.body.error).toMatch(/monto inválido|Datos incompletos/i);
+        // Sin efectos secundarios en BD.
         expect(mockCuentas.findOne).not.toHaveBeenCalled();
         expect(mockCuentas.updateOne).not.toHaveBeenCalled();
         expect(mockTransacciones.insertOne).not.toHaveBeenCalled();
@@ -246,7 +269,7 @@ describe('Security edge cases and offensive input handling', () => {
     );
 
     test.each(invalidAmounts)(
-      'rejects recarga with invalid monto=%p (HTTP 400) without updating balances',
+      'rechaza recarga con monto inválido=%p (HTTP 400) sin alterar saldos',
       async (monto) => {
         const res = await request(app).post('/api/deuna/recarga').send({
           numero_cuenta: '0991234567',
@@ -254,9 +277,11 @@ describe('Security edge cases and offensive input handling', () => {
           monto
         });
 
+        // Rechazo de negocio.
         expect(res.status).toBe(400);
         expect(res.body.ok).toBe(false);
         expect(res.body.error).toMatch(/monto inválido|Datos incompletos/i);
+        // Sin efectos secundarios en BD.
         expect(mockCuentas.findOne).not.toHaveBeenCalled();
         expect(mockCuentas.updateOne).not.toHaveBeenCalled();
         expect(mockTransacciones.insertOne).not.toHaveBeenCalled();
