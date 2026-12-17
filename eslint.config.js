@@ -39,7 +39,9 @@ export default [
       'public/**',
       'coverage/**',
       'playwright-report/**',
-      'test-results/**'
+      'test-results/**',
+      'performance/reporte_html/**',
+      'out/**'
     ]
   }
 ];
