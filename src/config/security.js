@@ -5,7 +5,7 @@ import helmet from 'helmet';
 
 const DEFAULT_ALLOWED_ORIGIN = 'http://localhost:3000';
 const DEFAULT_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
-const DEFAULT_RATE_LIMIT_MAX = 30;
+const DEFAULT_RATE_LIMIT_MAX = 30000;
 
 export function parseAllowedOrigins(rawOrigins) {
   const source = rawOrigins === undefined ? DEFAULT_ALLOWED_ORIGIN : rawOrigins;
