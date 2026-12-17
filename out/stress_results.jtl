@@ -1,0 +1,591 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797483990324,125,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2596,129,2,3,http://localhost:3000/api/deuna/cuentas,119,0,27
+1797483990396,53,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2596,129,2,3,http://localhost:3000/api/deuna/cuentas,47,0,2
+1797483990324,125,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-1,text,true,,1238,270,1,3,http://localhost:3000/api/deuna/transferencia,119,0,27
+1797483990452,10,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2459,145,2,3,http://localhost:3000/api/deuna/clientes?page=1&limit=6,10,0,0
+1797483990463,7,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2596,129,2,3,http://localhost:3000/api/deuna/cuentas,7,0,0
+1797483990455,25,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2459,145,2,3,http://localhost:3000/api/deuna/clientes?page=1&limit=6,25,0,0
+1797483990452,28,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-1,text,true,,1238,270,1,3,http://localhost:3000/api/deuna/transferencia,28,0,0
+1797483990472,9,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2459,145,2,3,http://localhost:3000/api/deuna/clientes?page=1&limit=6,9,0,0
+1797483990481,8,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2609,129,2,3,http://localhost:3000/api/deuna/cuentas,8,0,0
+1797483990482,8,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2609,129,2,3,http://localhost:3000/api/deuna/cuentas,8,0,0
+1797483990490,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2459,145,2,3,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483990491,7,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2459,145,2,3,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483990481,18,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-1,text,true,,1238,270,1,3,http://localhost:3000/api/deuna/transferencia,18,0,0
+1797483990497,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2609,129,2,3,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990498,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2609,129,2,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990501,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2459,145,2,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483990502,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2459,145,2,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483990508,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2609,129,2,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990508,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2609,129,2,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990512,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2459,145,2,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990512,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-2,text,true,,2459,145,2,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483990516,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990519,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-1,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990552,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-2,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,1
+1797483990561,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-2,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483990569,5,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-2,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,5,0,0
+1797483990596,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,1
+1797483990600,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990603,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990606,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990610,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990613,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483990617,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990620,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990624,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483990626,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-3,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990798,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483990803,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990807,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483990810,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483990812,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990817,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990821,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483990823,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483990826,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483990829,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-4,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483990886,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-3,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,1
+1797483990898,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-3,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,0
+1797483990908,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-3,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483990995,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483990999,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991004,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991007,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991011,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991014,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483991017,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991019,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991022,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991024,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-5,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991197,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483991203,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991208,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991211,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991215,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991218,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991222,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991218,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-4,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,8,0,1
+1797483991224,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991227,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483991230,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-6,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991227,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-4,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483991235,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-4,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483991393,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483991398,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991403,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991406,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483991409,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483991411,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991415,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483991419,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483991422,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991424,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-7,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991550,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-5,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,10,0,1
+1797483991561,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-5,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,0
+1797483991573,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-5,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483991592,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483991596,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483991602,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483991605,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991609,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483991612,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991618,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483991622,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991625,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991627,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-8,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991794,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483991800,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991805,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991807,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483991810,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991812,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483991817,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991819,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483991822,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483991824,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-9,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483991885,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-6,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,1
+1797483991894,12,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-6,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,12,0,0
+1797483991906,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-6,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483991993,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483992000,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483992006,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992009,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992014,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483992019,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992023,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992027,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992034,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992038,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-10,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992192,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483992198,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992203,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992207,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992212,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483992216,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992221,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992224,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992216,12,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-7,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,12,0,2
+1797483992228,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992232,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-11,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992229,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-7,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483992237,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-7,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,5,0,0
+1797483992394,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483992398,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992402,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992404,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992406,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992409,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992411,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992414,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992416,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992418,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-12,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992550,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-8,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,1
+1797483992558,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-8,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483992565,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-8,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483992593,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,1
+1797483992597,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992600,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992602,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992605,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992609,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992612,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992615,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992618,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483992621,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-13,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992792,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,1
+1797483992795,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992798,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992801,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483992804,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992806,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992809,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992811,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483992815,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483992817,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-14,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483992884,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-9,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,1
+1797483992892,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-9,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483992900,5,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-9,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,5,0,0
+1797483992994,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483993000,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993003,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993005,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993008,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993011,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483993016,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483993019,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993022,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993025,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-15,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993193,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,2
+1797483993200,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993203,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993205,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993207,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993209,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483993214,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993216,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993219,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993215,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-10,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,7,0,1
+1797483993221,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-16,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993223,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-10,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483993231,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-10,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483993393,7,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,7,0,3
+1797483993400,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993403,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993405,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993408,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483993410,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483993414,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993416,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993419,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993421,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-17,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993548,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-11,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,1
+1797483993556,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-11,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483993564,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-11,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483993593,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,1
+1797483993599,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993603,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993605,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993608,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483993613,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993617,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993619,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993622,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483993624,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-18,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993793,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483993797,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993801,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483993803,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993805,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483993808,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993810,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993812,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483993815,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483993818,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-19,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483993882,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-12,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,1
+1797483993889,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-12,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483993896,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-12,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483993993,13,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,13,0,6
+1797483994007,17,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,17,0,0
+1797483994027,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,0
+1797483994034,14,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,14,0,0
+1797483994048,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,0
+1797483994054,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994058,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994063,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994067,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994070,10,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-20,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,10,0,0
+1797483994193,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483994199,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994204,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994208,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994212,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483994216,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994221,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,5,0,0
+1797483994215,15,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-13,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,15,0,2
+1797483994226,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483994231,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483994236,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-21,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994231,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-13,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,0
+1797483994242,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-13,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,0
+1797483994405,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,2
+1797483994411,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994416,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483994421,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994426,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483994430,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483994436,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483994441,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994444,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994446,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-22,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994560,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-14,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,10,0,1
+1797483994570,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-14,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483994579,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-14,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483994607,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,2
+1797483994613,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483994617,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994620,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994623,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994626,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483994628,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994630,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994634,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994636,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-23,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483994797,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483994802,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994806,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994810,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994813,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483994816,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994820,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994822,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994825,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483994828,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-24,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483994891,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-15,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,2
+1797483994903,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-15,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483994910,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-15,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483995001,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,6,0,2
+1797483995008,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995012,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995015,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483995018,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995020,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483995023,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995025,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995029,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995032,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-25,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483995205,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483995211,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995215,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2607,129,1,2,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483995219,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995223,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2607,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995227,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995220,12,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-16,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,12,0,2
+1797483995231,6,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,6,0,0
+1797483995238,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995233,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-16,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,11,0,0
+1797483995242,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995244,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-26,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995244,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-16,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483995407,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483995413,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995417,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995421,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995426,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995430,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995435,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995439,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995444,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483995448,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-27,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483995551,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-17,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,1
+1797483995561,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-17,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483995571,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-17,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483995598,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483995602,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995606,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995609,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995613,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995617,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995620,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995623,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995627,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995630,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-28,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995800,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483995806,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995811,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995814,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483995818,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483995822,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995825,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483995829,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995833,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483995836,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-29,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483995895,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-18,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,2
+1797483995906,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-18,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483995914,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-18,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483996006,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483996012,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996016,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996019,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996022,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996025,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996028,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996031,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996035,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996038,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-30,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996210,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483996215,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483996219,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996223,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996227,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996231,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996225,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-19,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,10,0,2
+1797483996234,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996238,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996242,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996236,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-19,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,10,0,0
+1797483996244,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-31,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996246,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-19,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483996398,10,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,10,0,2
+1797483996409,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996412,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996415,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483996422,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996425,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996429,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483996431,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996434,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996437,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-32,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996556,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-20,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,10,0,2
+1797483996567,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-20,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483996574,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-20,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483996604,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483996609,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996612,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996617,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483996622,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996625,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996628,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483996630,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483996635,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996638,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-33,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996806,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,2
+1797483996811,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483996815,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996818,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483996822,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483996826,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483996830,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483996834,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996837,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483996839,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-34,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483996886,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-21,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,2
+1797483996895,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-21,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483996902,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-21,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483996998,7,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,7,0,1
+1797483997006,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997009,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997012,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997016,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483997020,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997024,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997027,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997031,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483997035,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-35,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997204,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,2
+1797483997209,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997214,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997217,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997222,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997225,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997229,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997219,13,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-22,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,13,0,1
+1797483997232,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997236,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2608,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997233,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-22,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483997238,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-36,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997239,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-22,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483997406,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483997411,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997416,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997419,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997423,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997427,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997430,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997433,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997437,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997439,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-37,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997547,14,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-23,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,14,0,1
+1797483997561,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-23,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483997570,5,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-23,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,5,0,0
+1797483997593,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,2
+1797483997598,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997601,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997604,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997608,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997610,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483997614,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997616,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997619,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997622,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-38,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997801,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,1
+1797483997805,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997808,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483997811,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483997813,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997815,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483997817,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997819,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483997822,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483997825,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-39,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483997881,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-24,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,10,0,2
+1797483997891,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-24,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483997899,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-24,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483998007,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,2
+1797483998012,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483998015,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998018,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998022,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998025,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483998027,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998029,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998032,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998034,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-40,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998196,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483998202,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998205,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998208,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483998211,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998214,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483998218,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998212,10,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-25,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,10,0,2
+1797483998221,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483998226,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998228,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-41,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483998223,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-25,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,0
+1797483998234,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-25,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483998402,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483998407,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998411,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998413,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998416,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998419,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483998421,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998424,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998427,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998429,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-42,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998557,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-26,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,11,0,2
+1797483998569,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-26,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,0
+1797483998579,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-26,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,0
+1797483998605,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483998610,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483998614,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998617,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998620,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998623,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483998626,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998628,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998632,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483998634,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-43,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998792,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483998798,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998802,11,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,11,0,0
+1797483998814,8,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,8,0,0
+1797483998823,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,0
+1797483998828,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483998833,9,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,9,0,0
+1797483998842,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998846,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483998849,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-44,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483998887,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-27,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,2
+1797483998896,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-27,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483998903,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-27,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483998997,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,2
+1797483999003,6,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,6,0,0
+1797483999009,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483999013,5,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,5,0,0
+1797483999018,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,0
+1797483999022,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483999026,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999030,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483999034,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999038,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-45,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999200,5,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,5,0,1
+1797483999205,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483999209,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999212,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483999214,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999217,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483999222,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999216,11,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-28,text,true,,1238,270,1,2,http://localhost:3000/api/deuna/transferencia,11,0,1
+1797483999225,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483999228,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2609,129,1,2,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999231,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-46,text,true,,2459,145,1,2,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999227,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-28,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,0
+1797483999236,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-28,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483999402,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483999407,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483999410,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999413,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999417,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999420,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999424,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999427,4,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,4,0,0
+1797483999431,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2608,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999434,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-47,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483999544,8,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-29,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,8,0,2
+1797483999553,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-29,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483999560,6,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-29,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,6,0,0
+1797483999608,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,1
+1797483999612,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999616,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999618,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999621,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999624,2,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,2,0,0
+1797483999627,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999629,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999632,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797483999634,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-48,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999796,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797483999801,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999804,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999807,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999811,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483999813,1,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,1,0,0
+1797483999815,1,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,1,0,0
+1797483999817,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999820,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2607,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797483999823,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-49,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797483999889,9,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-30,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,9,0,2
+1797483999899,5,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-30,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,5,0,0
+1797483999905,7,POST /api/deuna/transferencia,200,OK,Estres Transaccional 2-30,text,true,,1238,270,1,1,http://localhost:3000/api/deuna/transferencia,7,0,0
+1797483999998,4,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,4,0,1
+1797484000003,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797484000007,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797484000010,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797484000013,3,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,3,0,0
+1797484000016,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797484000019,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797484000021,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0
+1797484000025,2,GET /api/deuna/cuentas,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2609,129,1,1,http://localhost:3000/api/deuna/cuentas,2,0,0
+1797484000027,3,GET /api/deuna/clientes?page=1&limit=6,200,OK,Carga Sostenida de Lectura 1-50,text,true,,2459,145,1,1,http://localhost:3000/api/deuna/clientes?page=1&limit=6,3,0,0

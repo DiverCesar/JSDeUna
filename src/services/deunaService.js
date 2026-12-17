@@ -24,7 +24,13 @@ export async function createTransfer(payload = {}, clientIp = 'unknown') {
   const comision = calculateCommission(cuentaOrigen.banco, cuentaDestino.banco);
   const montoTotal = monto + comision;
 
-  if (cuentaOrigen.saldo < montoTotal) {
+  // Descuento atómico condicional: evita condiciones de carrera y saldo negativo
+  const debitResult = await cuentas.updateOne(
+    { _id: cuentaOrigen._id, saldo: { $gte: montoTotal } },
+    { $inc: { saldo: -montoTotal } }
+  );
+
+  if (debitResult.modifiedCount === 0) {
     const transaccionFallida = {
       quien,
       origen,
@@ -41,7 +47,6 @@ export async function createTransfer(payload = {}, clientIp = 'unknown') {
     return { ok: false, error: 'Saldo insuficiente (incluyendo comisiones)' };
   }
 
-  await cuentas.updateOne({ _id: cuentaOrigen._id }, { $inc: { saldo: -montoTotal } });
   await cuentas.updateOne({ _id: cuentaDestino._id }, { $inc: { saldo: monto } });
 
   const transaccion = {
